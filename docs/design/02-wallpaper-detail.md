@@ -1,6 +1,6 @@
 # 02 Wallpaper detail (node 10:105)
 
-*Measured from the screenshot.* Reference: `reference/02-detail-crop.png`.
+Reference: `design/screens/02 Wallpaper detail.png`. Box positions are exact.
 
 | Element | Position / style |
 | --- | --- |
@@ -9,12 +9,12 @@
 | Favourite, Share | IconButtons 44, right edge 20, gap 10. |
 | Lock preview: date | Centred, y ≈ 137, Label/Medium, text. |
 | Lock preview: clock | Centred, y ≈ 198, Inter Light ≈ 96. |
-| Preview switch | 310 × 42 pill at y 268, nav-surface-like glass + stroke. Segments: Wallpaper, Lock screen, Home screen. Selected: 101 × 32 pill, fill `text`, label `on-primary`, Label/Small–Medium. |
-| Sheet | Top y 706, radius 28, padding 20, handle 40 × 4 at y 719. nav-surface over blur. |
+| Preview switch | 310 × 42 pill at (51, 268), glass + 1 px stroke, padding 5. Segments: Wallpaper, Lock screen, Home screen. Selected: 100 × 32 pill, fill `text`, label `on-primary`, Label/Small–Medium. |
+| Sheet | Top y 706, radius 28, padding 20, 1 px glass-stroke, handle 40 × 4 at y 719. nav-surface over blur. |
 | Title | "Midnight Lily Pond" Title/Large, y ≈ 752. |
 | Meta | "Painterly · 1290 × 2796 · 4K" Body/Small muted, y ≈ 778. |
 | Badge | Right-aligned with the title block. |
-| Colours | "Colours" Label/Small muted + dots of 18, gap 8, y ≈ 812. |
+| Colours | "Colours" Label/Small muted + dots of 18 with a 1 px stroke, gap 8, y 803–821. |
 | Download | 52 glass circle at (20, 837). |
 | Main button | x 84, 308 × 52, gap 12, primary. |
 

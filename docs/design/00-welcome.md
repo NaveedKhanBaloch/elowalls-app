@@ -1,13 +1,13 @@
 # 00 Welcome (node 11:225)
 
-*Measured from the screenshot.* Reference: `reference/00-welcome-crop.png`.
+Reference: `design/screens/00 Welcome.png`. Box positions are exact.
 
 | Element | Position / style |
 | --- | --- |
 | Background | Full-bleed wallpaper under the status bar. Fades to solid `bg` from about y 540 to y 750. |
-| Page dots | x 24, y 541. Active 22 × 8 pill in primary, others 8 circles in a muted tone, gap 6. |
+| Page dots | x 24, y 541. Active 22 × 8 pill in primary, others 8 circles, `text` at about 13%, gap 6. |
 | Headline | x 24, top ≈ 566. Display/Large. "New wallpapers" in text, "every morning" italic in primary. |
-| Body | x 24, first line centred ≈ y 684. Body/Regular, muted. "Hand-edited art made for your lock screen. Save favourites and get a fresh drop every day." |
+| Body | x 24, first line centred ≈ y 684. Body/Regular, muted. Text: "Hand-edited art made for your lock screen. Save favourites and get a fresh drop every day." |
 | Get started | x 24, y 757, 364 × 52, primary button with glow. |
 | I already have an account | Centred, y ≈ 852, text button, muted. |
 
@@ -17,4 +17,13 @@ Behaviour
 - No ads and no permission prompts here. The ad consent form comes later, before the first ad would load.
 - The image is bundled so the screen works offline.
 
-Open: three dots but one designed page (Q10).
+## Three pages (decided, Q10)
+Swipeable; the dots follow. The button always finishes Welcome. Same layout on each page, with a different bundled wallpaper. Draft copy for the owner to approve in Phase 3:
+
+| Page | Headline | Body |
+| --- | --- | --- |
+| 1 | New wallpapers / *every day* | Hand-edited art made for your lock screen. Save favourites and get a fresh drop every day. |
+| 2 | Made for your / *lock screen* | Preview every wallpaper with the clock on top before you set it. |
+| 3 | Save the ones / *you love* | Keep favourites on your phone, even offline. |
+
+"every day" replaces "every morning" (decided, Q15).

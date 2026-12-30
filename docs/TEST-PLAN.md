@@ -61,8 +61,9 @@ Each is a unit test and a manual check. No ad on Welcome, paywall, unlock sheet,
 | Slot | Requirement | Device |
 | --- | --- | --- |
 | Low-end Android | 2–3 GB RAM, real phone | to be chosen (Q19) |
-| Recent Android | Latest version | to be chosen |
-| iPhone | iOS 17 or later | to be chosen |
+| Main Android | Owner's daily test phone | **Infinix Note 12 (X670), Android 13** |
+| Recent Android | Latest version | to be chosen (Q19); emulator until then |
+| iPhone | iOS 17 or later | to be chosen (Q19) |
 | Android emulators | Android 10 and latest; 5.5" and large | needs Android Studio |
 | iOS simulators | Smallest and largest supported iPhone | needs Xcode |
 

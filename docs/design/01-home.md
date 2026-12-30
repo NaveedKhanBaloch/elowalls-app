@@ -1,14 +1,14 @@
 # 01 Home (node 8:2)
 
-**Exact, from Figma.** Reference: `reference/01-home-figma-1x.png`.
+Reference: `design/screens/01 Home.png`. Box positions are exact.
 
 Content column starts at y 48 (status bar 40 + 8), left 20, section gap 22.
 
 | Section | Spec | Data |
 | --- | --- | --- |
-| Header | Logo mark 28 + "Elowalls" Title/Large, gap 8. Right: search, bell, gap 10. | Static |
-| Headline | Display/Large: "Wallpapers for" / italic primary "your mood". Body/Regular muted: "Fresh, hand-edited art every morning." Gap 8. | Static |
-| Filter chips | All, Trending, New, Popular, Dark. Horizontal scroll that bleeds off the right edge. | Trending/New/Popular = `sort`. Dark: Q11. |
+| Header | Logo mark 28 + "Elowalls" Title/Large, gap 8. Right: search, bell, gap 10. The bell is hidden until Phase 7 (Q13). | Static |
+| Headline | Display/Large: "Wallpapers for" / italic primary "your mood". Body/Regular muted: "Fresh, hand-edited art every day." (Figma says "morning"; changed by Q15.) Gap 8. | Static |
+| Filter chips | All, Trending, New, Popular, Dark. Horizontal scroll that bleeds off the right edge. | Trending/New/Popular = `sort`. Dark = `tag=dark` (Q11; needs that tag used on the website). |
 | Featured carousel | FeaturedCards, gap 12, next card peeks. | Card 1: `todays_drop`. Then: `collections`. |
 | Section header | "Latest wallpapers" Title/Large, "See all" Label/Medium primary. | |
 | Grid | Two columns, gap 12, infinite scroll. | `GET /wallpapers?sort=…` |

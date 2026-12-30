@@ -2,11 +2,11 @@
 
 Wallpaper app for Android (first) and iOS, one Expo codebase. A client of the live website's `/api/v1`. Website and backend are in a separate repo.
 
-Status: **Phase 0 (planning) written. No app code yet.** Update this line at the end of each phase.
+Status: **Phase 0 (planning) done, in review. No app code yet. Next: Phase 1.** Update this line at the end of each phase.
 
 ## Read before working
 - `docs/PLAN.md`: architecture, routes, versions, phases and exit criteria
-- `docs/design/README.md` + the file for the screen you are building
+- `design/screens/*.png` (2x, visual source of truth), `docs/design/README.md` + the file for the screen you are building
 - `docs/TEST-PLAN.md`, `docs/QUESTIONS.md` (owner decisions), `docs/BACKEND-REQUESTS.md`
 - `app-handoff/`: API contract. `APP-STACK.md` is the agreed stack.
 
@@ -16,6 +16,10 @@ Status: **Phase 0 (planning) written. No app code yet.** Update this line at the
 - Never edit `app-handoff/`. Missing backend feature → add it to `docs/BACKEND-REQUESTS.md`. Never fake backend behaviour in the app.
 - Do not call the Figma MCP. The quota is used up and everything learned is in `docs/design/`. Never write to the Figma file.
 - Check a library's current docs before installing. Use `npx expo install` for native packages and record versions in PLAN.md.
+
+## Decided
+- Name Elowalls, ID `com.elowalls.app`, scheme `elowalls`. Main test phone: Infinix Note 12 (X670), Android 13.
+- All recommendations in `docs/QUESTIONS.md` are accepted, including its Q4 list of extra libraries.
 
 ## Code rules
 - TypeScript strict. pnpm. Phone portrait and dark theme only.

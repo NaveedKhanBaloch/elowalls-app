@@ -1,11 +1,11 @@
 # 03 Unlock sheet (node 10:165)
 
-*Measured from the screenshot.* Reference: `reference/03-unlock-crop.png`.
+Reference: `design/screens/03 Unlock sheet.png`. Box positions are exact.
 
 | Element | Position / style |
 | --- | --- |
 | Backdrop | Detail screen dimmed about 55% with bg. |
-| Sheet | Top y 369, radius 28–32, solid `surface`, handle 40 × 4. |
+| Sheet | Top y 369, radius 32, solid `surface`, handle 40 × 4 at y 381. |
 | Thumbnail | 88 × 156, radius 16, centred, y 417. Lock mark in primary at its centre. |
 | Title | "Unlock this wallpaper" Display/Medium, centred, y ≈ 603. |
 | Body | Body/Regular muted, centred, two lines. "Watch one short video and it's yours to download for 30 days, in every size." |
@@ -13,7 +13,7 @@
 | Go Plus · no ads, everything unlocked | y 769, 52 high, accent. |
 | Not now | Text button, y ≈ 860. |
 
-The lock mark is 20 × 40 in the design, which looks like a squashed 40 circle. We build a 40 circle (Q12).
+The lock mark is 20 × 40 in the design, which looks like a squashed 40 circle. We build a 40 circle (decided, Q12).
 
 Flow: opening the sheet makes no request. The first button calls `POST /wallpapers/{uuid}/unlock`.
 

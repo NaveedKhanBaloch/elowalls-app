@@ -1,6 +1,32 @@
 # Questions for the owner
 
-Each has a recommended answer. "Yes to all" is a valid reply. Never paste passwords, keys or tokens in chat; when a secret is needed I will say where to put it.
+Never paste passwords, keys or tokens in chat; when a secret is needed I will say where to put it.
+
+## Status: answered 2026-12-30
+
+The owner accepted **every recommendation below** ("yes to all"). The recommended answers are now decisions.
+
+| | Decision |
+| --- | --- |
+| Q1 | Name **Elowalls**, ID **com.elowalls.app** (`.dev` and `.preview` for test builds), scheme `elowalls` |
+| Q2 | Private GitHub repo `NaveedKhanBaloch/elowalls-app` |
+| Q3 | Done: six 2x exports are in `design/screens/`. The "Design system" page was not exported; it is not blocking, because its component specs came with Home |
+| Q4 | All listed libraries approved |
+| Q5 | Main test phone: **Infinix Note 12 (X670), Android 13** |
+
+### Still needs something from the owner
+
+| | What | Before |
+| --- | --- | --- |
+| Q18 | Install Android Studio; later Xcode 26.4+ | Phase 2; Phase 4 |
+| Q6 | Open the staging API paths (B1) and tell me the staging address | Phase 3 |
+| Q7 | About 30 published wallpapers on staging, in all three tiers | Phase 3 |
+| Q11 | Use the tag `dark` on dark wallpapers | Phase 3 |
+| Q17 | Create the accounts | see table |
+| Q19 | A low-end Android, one on the latest Android version, and an iPhone | Phase 4 |
+| Q25 | Confirm rights to all artwork | Phase 9 |
+
+The questions below are kept as the record of what was agreed.
 
 ## Needed before Phase 1
 

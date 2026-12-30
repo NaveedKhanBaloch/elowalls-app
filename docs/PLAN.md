@@ -5,7 +5,7 @@
 1. **The backend is ready for browsing, not for accounts, purchases, rewarded ads or push.** Phases 1–4 can go ahead. Phases 5, 6 and 7 each wait on website work (section 9).
 2. **Staging is password-gated**, and the password cannot go in an app. This must be solved before Phase 3 (Q6, B1).
 3. **The live catalogue is empty** (checked 2026-12-30). Real-data screens need staging content (Q7).
-4. **Only Home has exact Figma values.** The other five screens are measured from a screenshot (Q3).
+4. **The design is fully measured.** Home comes from Figma, the other five screens from the owner's 2x exports in `design/screens/`.
 5. **Apple's [guideline 4.3](https://developer.apple.com/app-store/review/guidelines/) names wallpaper apps** and accepts new ones only if they offer "a meaningfully different or improved experience". "Matching home + lock sets" is one of our arguments, but the API has no such data yet; it can start as a collection type.
 
 ## 2. Versions
@@ -159,12 +159,12 @@ Common exit criteria for every phase: typecheck, lint, format and tests pass loc
 ### Phase 1: Foundation
 **Tasks:** Expo app with strict TypeScript; Expo Router shell with the five tabs; NativeWind on our tokens; fonts; `app.config.ts` with `APP_ENV`, which fails the build if the preview address is missing (no fallback to production); `api:sync` (validates OpenAPI 3.1, writes atomically, refuses HTML or login responses, falls back to the snapshot); typed client + zod; Query with persistence; storage interface; device ID; Sentry with scrubbing; ESLint, Prettier, Jest, RNTL, MSW; GitHub Actions.
 **Tests:** client errors and non-JSON, config parsing, environment mapping, storage, device ID, token contrast.
-**Exit:** opens on the owner's phone in Expo Go and shows a live response from `/config`; `.env.local` ignored.
+**Exit:** opens on the owner's Infinix Note 12 (Android 13) in Expo Go and shows a live response from `/config`; `.env.local` ignored.
 
 ### Phase 2: Design system
 **Tasks:** every component in section 7 and `/dev/components`; blur approach proven on Android; bottom sheet proven with Gesture Handler 3.
 **Tests:** each variant, labels, roles, 130% text, reduced motion.
-**Exit:** side-by-side comparison with the owner's exports approved.
+**Exit:** side-by-side comparison with `design/screens/` approved.
 
 ### Phase 3: Screens with real data
 **Tasks:** all browsing screens; favourites on device; offline; deep-link parsing; three event types in batches; paywall UI with buying disabled; unlock sheet driven by real API results.
