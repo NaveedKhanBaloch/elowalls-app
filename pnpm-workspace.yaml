@@ -1,0 +1,14 @@
+# React Native tooling (Metro, Gradle, CocoaPods, NativeWind) expects a flat node_modules.
+nodeLinker: hoisted
+overrides:
+  # Keep these in step with the versions Expo SDK 58 uses.
+  '@react-native/metro-config': 0.88.2
+  react-dom: 19.3.0
+peerDependencyRules:
+  allowedVersions:
+    # openapi-typescript declares TypeScript 5; the handoff verified generation with 6.
+    'openapi-typescript>typescript': '6'
+allowBuilds:
+  # Only needed to upload source maps from EAS builds. Turn on in Phase 4.
+  '@sentry/cli': false
+  '@parcel/watcher': false

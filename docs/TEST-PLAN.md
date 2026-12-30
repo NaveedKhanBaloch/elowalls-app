@@ -6,11 +6,11 @@ Every phase adds its tests here and runs everything already listed. Status: ☐ 
 
 | Area | Must prove | Phase | |
 | --- | --- | --- | --- |
-| API client | Origin only, never a doubled `/api/v1`; error envelope; HTML or empty errors; timeout; 401, 403, 404, 409, 422, 429, 500, 503 | 1 | ☐ |
-| Config | Defaults; unknown flags and placements ignored; network error never forces an update | 1 | ☐ |
-| Environment | Missing preview address fails; preview never uses production | 1 | ☐ |
-| Storage | Read, write, remove, corrupted data; file store → MMKV migration keeps data | 1, 4 | ☐ |
-| Device ID | 22–128 allowed characters; stable; separate per environment | 1 | ☐ |
+| API client | Origin only, never a doubled `/api/v1`; error envelope; HTML or empty errors; timeout; 401, 403, 404, 409, 422, 429, 500, 503 | 1 | ☑ |
+| Config | Defaults; unknown flags and placements ignored; network error never forces an update | 1 | ☑ |
+| Environment | Missing preview address fails; preview never uses production | 1 | ☑ |
+| Storage | Read, write, remove, corrupted data; file store → MMKV migration keeps data | 1, 4 | ◐ |
+| Device ID | 22–128 allowed characters; stable; separate per environment | 1 | ☑ |
 | Links | Every route in PLAN.md; `src` and `p` kept; wrong host, extra segments, encoded tricks and loops rejected | 3 | ☐ |
 | Image choice | Smallest sufficient candidate; malformed `srcSet` falls back | 3 | ☐ |
 | Paging | Stops at the last page; removes duplicates | 3 | ☐ |
@@ -103,3 +103,4 @@ TalkBack and VoiceOver through browse, save, set/save, unlock, sign-in, purchase
 | Date | Phase | What ran | Devices | Result | Not tested |
 | --- | --- | --- | --- | --- | --- |
 | 2026-12-30 | 0 | Planning only; public live API and store/library docs checked | none | n/a | everything |
+| 2026-12-30 | 1 | Types, lint, format, API types; 84 Jest tests; 5 script tests; production JavaScript for Android and iOS built and scanned; Expo Go manifest and bundle served over the local network; expo-doctor 20/20 | none (Mac only) | Pass | Running the app on the Infinix, any emulator or simulator; fonts and colours as drawn on screen; real file storage; offline restart; Sentry (no DSN yet); `api:sync` against staging |

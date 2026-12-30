@@ -62,7 +62,7 @@ The design shows a named drop ("Blue Hour · 6 new wallpapers"). Add optional `n
 ## B10. Download link as JSON
 **Why:** the 302 must be followed without sending the device ID or session to the file host. Native networking follows redirects by itself, and whether it drops custom headers differs between platforms.
 **Proposed:** with `Accept: application/json`, return `200 { "data": { "url": "", "expiresAt": "" } }`. Default behaviour stays the same for the website.
-**Until then:** Phase 4 starts by testing on both platforms exactly what is sent to the redirect host. If headers leak, this becomes a blocker.
+**Possibly not needed:** Expo SDK 58's `fetch` has a manual redirect option, so the app may be able to read the 302 itself. Phase 4 starts by testing on both platforms exactly what is sent to the redirect host. Hold this request until then.
 
 ## B11. Push
 `POST` and `DELETE /api/v1/devices` as in backend-todo.md, plus the daily-drop sender. The payload needs a path such as `/w/{slug}` or `/drops/{date}`.

@@ -1,0 +1,10 @@
+app-handoff/
+api-spec/
+src/api/generated/
+pnpm-lock.yaml
+dist/
+.expo/
+expo-env.d.ts
+design/
+docs/
+CLAUDE.md
