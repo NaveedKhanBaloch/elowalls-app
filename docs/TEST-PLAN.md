@@ -98,9 +98,24 @@ TalkBack and VoiceOver through browse, save, set/save, unlock, sign-in, purchase
 - [ ] Privacy and Data safety answers match the libraries in this build
 - [ ] Live catalogue has content in every tier
 
+## 12. Component gallery on a phone (Phase 2)
+
+Run `pnpm start`, open Profile and tap the version seven times.
+
+- [ ] Looks like `design/screens/`: colours, fonts, spacing, glow
+- [ ] Nav and back button blur the content that scrolls behind them (Android 12+), without stutter
+- [ ] Sheet opens, drags closed, closes with the back button and by tapping outside; the long sheet scrolls; opening it again quickly works
+- [ ] Toast shows above the nav, Undo works, it disappears after about 4 seconds
+- [ ] Heart, preview switch and toast vibrate lightly
+- [ ] Largest font size in the phone's settings: nothing cut off
+- [ ] "Remove animations" on: skeletons stay still
+- [ ] TalkBack: every button has a name, the heart is separate from the tile, focus moves into the sheet and back
+
 ## Results log
 
 | Date | Phase | What ran | Devices | Result | Not tested |
 | --- | --- | --- | --- | --- | --- |
 | 2026-12-30 | 0 | Planning only; public live API and store/library docs checked | none | n/a | everything |
-| 2026-12-30 | 1 | Types, lint, format, API types; 84 Jest tests; 5 script tests; production JavaScript for Android and iOS built and scanned; Expo Go manifest and bundle served over the local network; expo-doctor 20/20 | none (Mac only) | Pass | Running the app on the Infinix, any emulator or simulator; fonts and colours as drawn on screen; real file storage; offline restart; Sentry (no DSN yet); `api:sync` against staging |
+| 2026-12-30 | 1 | Types, lint, format, API types; 84 Jest tests; 5 script tests; production JavaScript for Android and iOS built and scanned; Expo Go manifest and bundle served over the local network; expo-doctor 20/20 | none (Mac only) | Pass | Any emulator or simulator; fonts and colours as drawn on screen; real file storage; offline restart; Sentry (no DSN yet); `api:sync` against staging |
+| 2026-12-30 | 1 | Owner opened the app in Expo Go | Infinix Note 12 (Android 13) | "Working fine" | Offline restart on the phone |
+| 2026-12-30 | 2 | Types, lint, format, API types; 167 Jest tests; 5 script tests; production JavaScript for Android and iOS built and scanned, gallery not in it; Android development bundle; expo-doctor 20/20; gallery rendered in Chrome from a temporary web build at 412 dp, and at 360 dp with 130% text, and compared with the designs by eye | none (Mac only) | Pass. Found and fixed at 130%: cut-off preview switch, shrinking icons, field buttons outside the field | Everything in section 12: any phone, emulator or simulator; real blur; vibration; screen readers |

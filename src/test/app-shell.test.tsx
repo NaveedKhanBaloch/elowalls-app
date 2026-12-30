@@ -1,4 +1,4 @@
-import { renderRouter, screen, testRouter } from 'expo-router/testing-library';
+import { fireEvent, renderRouter, screen, testRouter } from 'expo-router/testing-library';
 
 import { configBody } from './fixtures';
 
@@ -20,6 +20,7 @@ jest.mock('@/api/config-query', () => ({
   useAppConfig: () => ({ data: mockConfig.data, error: null, isFetching: false, isPaused: false }),
 }));
 const mockConfig = configBody;
+jest.mock('@gorhom/bottom-sheet', () => jest.requireActual('@gorhom/bottom-sheet/mock'));
 
 it('opens Home, visits every tab, and handles an unknown address', async () => {
   await renderRouter('./src/app');
@@ -38,4 +39,17 @@ it('opens Home, visits every tab, and handles an unknown address', async () => {
 
   await testRouter.push('/nope');
   expect(screen.getByText('Page not found')).toBeOnTheScreen();
+});
+
+it('switches tabs from the bottom nav, and opens the gallery with seven taps', async () => {
+  await renderRouter('./src/app');
+  await fireEvent.press(screen.getByRole('tab', { name: 'Profile' }));
+  expect(screen.getByRole('header', { name: 'Profile' })).toBeOnTheScreen();
+  expect(screen.getByRole('tab', { name: 'Profile' })).toBeSelected();
+
+  for (let i = 0; i < 6; i++) await fireEvent.press(screen.getByText(/^Version/));
+  expect(screen).toHavePathname('/profile');
+  await fireEvent.press(screen.getByText(/^Version/));
+  expect(screen).toHavePathname('/dev/components');
+  expect(screen.getByTestId('component-gallery')).toBeOnTheScreen();
 });

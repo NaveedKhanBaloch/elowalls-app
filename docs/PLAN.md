@@ -21,9 +21,10 @@ Checked 2026-12-30. The Expo SDK decides native versions, so some are slightly b
 | nativewind / tailwindcss | 4.2.7 / 3.4.19 | v5 is a release candidate. v4's engine requires Tailwind 3, not 4 |
 | react-native-reanimated / worklets | 4.7.1 / 0.13.3 | SDK 58 |
 | react-native-gesture-handler | ~3.3.0 | SDK 58 |
-| @gorhom/bottom-sheet | 5.2.14 | Test early with Gesture Handler 3 |
-| @shopify/flash-list | ~2.3.2 | SDK 58 |
+| @gorhom/bottom-sheet | 5.2.14 | Opens and closes with Gesture Handler 3 in a browser render; not yet proven on a phone. Open bug: `present()` is ignored while the sheet is closing, so `Sheet` waits and opens again |
+| @shopify/flash-list | ~2.3.3 | SDK 58 |
 | expo-image / expo-blur / expo-font | ~58.0.19 / ~58.0.7 / ~58.0.12 | |
+| expo-linear-gradient / expo-haptics / react-native-svg | ~58.0.4 / ~58.0.8 / 15.16.0 | SDK 58 (QUESTIONS.md, Q4) |
 | openapi-typescript / openapi-fetch | 7.13.0 / 0.17.0 | Generator declares TypeScript 5; works with 6.0.3, allowed in pnpm-workspace.yaml |
 | zod | 4.6.7 | Same as the handoff |
 | @tanstack/react-query | 5.109.0 | |
@@ -40,7 +41,7 @@ Checked 2026-12-30. The Expo SDK decides native versions, so some are slightly b
 | eslint / eslint-config-expo / prettier | 9.39.5 / 58.0.4 / 3.10.3 | Two of Expo's ESLint plugins do not support 10 yet |
 | eas-cli | 28.5.0 | Phase 4 |
 
-This Mac: Node 26.15, pnpm 12.29 and gh are present. Xcode, the Android SDK and Maestro are missing (Q18).
+This Mac: Node 26.15, pnpm 12.29 and gh are present. Android Studio is installed without its SDK, Xcode is installed but its licence is not accepted, and Maestro is missing (Q18).
 
 ## 3. Folders
 
@@ -153,6 +154,14 @@ Every screen also has: loading skeleton, error + Retry, and offline.
 | FeaturedCard | `FeaturedCard` | drop, collection, pack |
 | CollectionCard | `CollectionCard` | category, collection |
 | Not in Figma | `GlassSurface`, `Text`, `Icon`, `Sheet`, `Toast`, `Skeleton`, `EmptyState`, `ErrorState`, `OfflineBanner`, `SearchField`, `SegmentedControl`, `ColorDot`, `PlanCard`, `ListRow`, `TextField`, `SectionHeader`, `WallpaperGrid` | |
+
+How they work together:
+
+- `ui/` holds general parts, `wallpaper/` the picture cards and the grid. Screens pass plain values, not API objects.
+- **Glass:** `<Glass blur>` blurs only inside a `BlurScope` (or the tab layout), because Android has to be told which view to blur. Without one, on Android 11 and older, or with "reduce transparency", it is a plain colour. Never use `blur` inside a scrolling list.
+- **Text** sizes are limited to 130%. The bottom nav lowers that limit on narrow phones so that five labels fit.
+- **Sheet** is controlled by `open` and `onClose`. The detail screen's always-visible sheet is built in Phase 3.
+- **Gallery:** `/dev/components`, seven taps on the version in Profile. `metro.config.js` leaves it out of production builds, and `pnpm bundle:check` fails if it is there. `pnpm start:live` uses production settings, so it has no gallery.
 
 ## 8. Phases
 

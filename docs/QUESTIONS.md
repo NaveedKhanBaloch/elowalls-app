@@ -9,7 +9,7 @@ The owner accepted **every recommendation below** ("yes to all"). The recommende
 | | Decision |
 | --- | --- |
 | Q1 | Name **Elowalls**, ID **com.elowalls.app** (`.dev` and `.preview` for test builds), scheme `elowalls` |
-| Q2 | Private GitHub repo `NaveedKhanBaloch/elowalls-app` |
+| Q2 | GitHub repo `NaveedKhanBaloch/elowalls-app`, private at first, public since 2026-12-30 |
 | Q3 | Done: six 2x exports are in `design/screens/`. The "Design system" page was not exported; it is not blocking, because its component specs came with Home |
 | Q4 | All listed libraries approved |
 | Q5 | Main test phone: **Infinix Note 12 (X670), Android 13** |

@@ -1,11 +1,15 @@
 import '../global.css';
 
+import { BottomSheetModalProvider } from '@gorhom/bottom-sheet';
 import { useFonts } from 'expo-font';
 import { DarkTheme, SplashScreen, Stack, ThemeProvider } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
+import { StyleSheet } from 'react-native';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { ApiProvider } from '@/api/provider';
+import { ToastProvider } from '@/components/ui/toast';
 import { initSentry, reportError } from '@/lib/sentry';
 import { fontFiles } from '@/theme/fonts';
 import { colors } from '@/theme/tokens';
@@ -38,11 +42,20 @@ export default function RootLayout() {
   if (!ready) return null;
 
   return (
-    <ApiProvider>
-      <ThemeProvider value={theme}>
-        <StatusBar style="light" />
-        <Stack screenOptions={{ headerShown: false }} />
-      </ThemeProvider>
-    </ApiProvider>
+    <GestureHandlerRootView style={styles.fill}>
+      <ApiProvider>
+        <ThemeProvider value={theme}>
+          <StatusBar style="light" />
+          {/* The toast is outside the sheets, so a message still shows while one is open. */}
+          <ToastProvider>
+            <BottomSheetModalProvider>
+              <Stack screenOptions={{ headerShown: false }} />
+            </BottomSheetModalProvider>
+          </ToastProvider>
+        </ThemeProvider>
+      </ApiProvider>
+    </GestureHandlerRootView>
   );
 }
+
+const styles = StyleSheet.create({ fill: { flex: 1 } });

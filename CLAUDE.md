@@ -2,7 +2,7 @@
 
 Wallpaper app for Android (first) and iOS, one Expo codebase. A client of the live website's `/api/v1`. Website and backend are in a separate repo.
 
-Status: **Phase 1 (foundation) built, in review. Not yet run on a phone, emulator or simulator. Next: Phase 2 (design system).** Update this line at the end of each phase.
+Status: **Phase 2 (design system) built, in review. Phase 1 runs on the owner's phone in Expo Go; Phase 2 is not yet checked on a phone, emulator or simulator. Next: Phase 3 (screens with real data).** Update this line at the end of each phase.
 
 ## Read before working
 - `docs/PLAN.md`: architecture, routes, versions, phases and exit criteria
@@ -23,6 +23,8 @@ Status: **Phase 1 (foundation) built, in review. Not yet run on a phone, emulato
 
 ## Code rules
 - TypeScript strict. pnpm. Phone portrait and dark theme only.
+- Build screens from `src/components/ui` and `src/components/wallpaper`; use `Text` from there, not React Native's. New or changed component → add it to `src/dev/gallery.tsx`.
+- `blur` on `Glass` needs a `BlurScope`, and never goes inside a scrolling list (PLAN.md, section 7).
 - Colours, type, spacing and radius come from `src/theme/tokens.ts`. No hex values in components.
 - API types come from `pnpm api:sync`. Client base is the **origin only**; paths already contain `/api/v1`.
 - Use image URLs exactly as returned. Never build CDN URLs. Downloads only via `/api/v1/wallpapers/{id}/download`; never prefetch, log or store the signed URL.
@@ -41,7 +43,7 @@ Status: **Phase 1 (foundation) built, in review. Not yet run on a phone, emulato
 Never on Welcome, the paywall or the unlock sheet; never near Download/Set wallpaper or while setting; never for Plus/Lifetime. Consent before any ad loads. Controlled by `/api/v1/config`. If consent, access or config is unknown: no ad. **Test ad units only** until the owner says otherwise.
 
 ## Secrets
-Never ask for secrets in chat. `EXPO_PUBLIC_*` is readable inside the app: public values only. Real secrets go in EAS or GitHub Actions secrets. `.env.local` is gitignored; verify with `git check-ignore -v .env.local`. Session data only in expo-secure-store. No personal data in logs, Sentry or analytics.
+The GitHub repo is public: nothing private in files, commits or pull requests. Never ask for secrets in chat. `EXPO_PUBLIC_*` is readable inside the app: public values only. Real secrets go in EAS or GitHub Actions secrets. `.env.local` is gitignored; verify with `git check-ignore -v .env.local`. Session data only in expo-secure-store. No personal data in logs, Sentry or analytics.
 
 ## Store rules
 iOS must be clearly more than a gallery (guideline 4.3 names wallpaper apps): daily drops, matching home + lock sets, lock-screen preview, collections, favourites sync. Own content only. Restore purchases on the paywall and in Profile. Account deletion in the app. Never promise a feature that is not live.
@@ -62,4 +64,4 @@ iOS must be clearly more than a gallery (guideline 4.3 names wallpaper apps): da
 API address: host `localhost:3000`, Android emulator `10.0.2.2:3000`, physical phone needs the Mac's network address.
 
 ## Folders
-`src/app` routes · `src/components/ui` design system · `src/features` screen logic · `src/api` client and queries · `src/lib` storage, links, analytics, ads, entitlements · `src/theme` tokens · `modules/` Kotlin module · `e2e/` Maestro · `docs/` plans
+`src/app` routes · `src/components/ui` design system · `src/components/wallpaper` cards and grid · `src/dev` component gallery (not in production) · `src/features` screen logic · `src/api` client and queries · `src/lib` storage, links, analytics, ads, entitlements · `src/theme` tokens · `modules/` Kotlin module · `e2e/` Maestro · `docs/` plans

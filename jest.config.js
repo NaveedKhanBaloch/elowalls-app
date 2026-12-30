@@ -1,8 +1,8 @@
 const preset = require('jest-expo/jest-preset');
 
-// MSW ships only as ES modules, so Jest has to convert it and its dependencies.
+// MSW (with its dependencies) and FlashList ship only as ES modules, so Jest has to convert them.
 const ESM =
-  'msw|@msw|@mswjs|rettime|until-async|headers-polyfill|outvariant|strict-event-emitter|tough-cookie|cookie|@open-draft|is-node-process';
+  '@shopify/flash-list|msw|@msw|@mswjs|rettime|until-async|headers-polyfill|outvariant|strict-event-emitter|tough-cookie|cookie|@open-draft|is-node-process';
 const [packages, ...otherIgnores] = preset.transformIgnorePatterns;
 
 module.exports = {
