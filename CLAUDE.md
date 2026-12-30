@@ -43,7 +43,7 @@ Status: **Phase 2 (design system) built, in review. Phase 1 runs on the owner's 
 Never on Welcome, the paywall or the unlock sheet; never near Download/Set wallpaper or while setting; never for Plus/Lifetime. Consent before any ad loads. Controlled by `/api/v1/config`. If consent, access or config is unknown: no ad. **Test ad units only** until the owner says otherwise.
 
 ## Secrets
-Never ask for secrets in chat. `EXPO_PUBLIC_*` is readable inside the app: public values only. Real secrets go in EAS or GitHub Actions secrets. `.env.local` is gitignored; verify with `git check-ignore -v .env.local`. Session data only in expo-secure-store. No personal data in logs, Sentry or analytics.
+The GitHub repo is public: nothing private in files, commits or pull requests. Never ask for secrets in chat. `EXPO_PUBLIC_*` is readable inside the app: public values only. Real secrets go in EAS or GitHub Actions secrets. `.env.local` is gitignored; verify with `git check-ignore -v .env.local`. Session data only in expo-secure-store. No personal data in logs, Sentry or analytics.
 
 ## Store rules
 iOS must be clearly more than a gallery (guideline 4.3 names wallpaper apps): daily drops, matching home + lock sets, lock-screen preview, collections, favourites sync. Own content only. Restore purchases on the paywall and in Profile. Account deletion in the app. Never promise a feature that is not live.
