@@ -1,7 +1,9 @@
-import { Pressable, Text, View } from 'react-native';
+import { View } from 'react-native';
 
 import { useAppConfig } from '@/api/config-query';
 import { ApiError } from '@/api/errors';
+import { Button } from '@/components/ui/button';
+import { Text } from '@/components/ui/text';
 import { config } from '@/config';
 
 function describe(error: unknown): string {
@@ -13,8 +15,12 @@ function describe(error: unknown): string {
 function Row({ label, value }: { label: string; value: string }) {
   return (
     <View accessible className="flex-row justify-between gap-12">
-      <Text className="font-sans text-body-sm text-text-muted">{label}</Text>
-      <Text className="shrink text-right font-medium text-label text-text">{value}</Text>
+      <Text variant="body-sm" tone="muted">
+        {label}
+      </Text>
+      <Text variant="label" className="shrink text-right">
+        {value}
+      </Text>
     </View>
   );
 }
@@ -34,7 +40,7 @@ export function ConnectionCard() {
 
   return (
     <View className="gap-12 rounded-card border border-border bg-surface p-20">
-      <Text accessibilityLiveRegion="polite" className="font-semibold text-title-lg text-text">
+      <Text accessibilityLiveRegion="polite" variant="title-lg">
         {status}
       </Text>
       <Row label="Environment" value={config.appEnv} />
@@ -45,16 +51,12 @@ export function ConnectionCard() {
           <Row label="Ad placements" value={data.placements.join(', ') || 'none'} />
         </>
       )}
-      {error && <Text className="font-sans text-body-sm text-danger">{describe(error)}</Text>}
-      <Pressable
-        accessibilityRole="button"
-        accessibilityState={{ busy: isFetching, disabled: isFetching }}
-        disabled={isFetching}
-        onPress={() => void refetch()}
-        className="min-h-52 items-center justify-center rounded-pill bg-primary px-24 active:opacity-80"
-      >
-        <Text className="font-semibold text-title-sm text-on-primary">Check again</Text>
-      </Pressable>
+      {error && (
+        <Text variant="body-sm" tone="danger">
+          {describe(error)}
+        </Text>
+      )}
+      <Button label="Check again" loading={isFetching} onPress={() => void refetch()} />
     </View>
   );
 }

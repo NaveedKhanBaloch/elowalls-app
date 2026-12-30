@@ -58,3 +58,12 @@ export const radius = {
   'sheet-lg': 32,
   pill: 999,
 } as const;
+
+/** CSS box-shadow values. */
+export const shadows = {
+  nav: '0px 12px 16px 0px #00000066',
+  glow: '0px 6px 24px 0px #6FE3D159',
+} as const;
+
+/** Layout sizes shared by several components, in dp. */
+export const layout = { margin: 20, gridGap: 12, navHeight: 72, navGap: 16 } as const;

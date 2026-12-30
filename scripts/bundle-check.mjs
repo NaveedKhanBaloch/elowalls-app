@@ -19,6 +19,7 @@ const FORBIDDEN = {
   'server-only setting':
     /BETTER_AUTH_SECRET|DATABASE_URL|BUNNY_[A-Z_]*(KEY|PASSWORD)|STAGING_BASIC_AUTH/,
   'dashboard API': /\/api\/v1\/admin/,
+  'component gallery': /component-gallery/,
 };
 
 /** Values of non-public names in .env.local, so a real secret is caught whatever it looks like. */
