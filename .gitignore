@@ -1,0 +1,35 @@
+# secrets
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+*.p8
+*.p12
+*.mobileprovision
+google-services.json
+GoogleService-Info.plist
+*service-account*.json
+
+# dependencies and builds
+node_modules/
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+/ios
+/android
+modules/*/android/build/
+*.apk
+*.aab
+*.ipa
+coverage/
+.maestro/output/
+
+# system
+.DS_Store
+*.log
+*.tsbuildinfo
+
+# full-window screenshots show browser tabs; per-screen exports are tracked
+design/screens/Screenshot*
