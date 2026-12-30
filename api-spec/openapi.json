@@ -1,0 +1,5345 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Elowalls website API",
+    "version": "1.0.0",
+    "description": "Snapshot 44e0fd0ee8f0d0b15ba85c036cdb95240dcf7ca9. Paths include their prefix. Auth is a Better Auth visitor subset. Admin operations are website-only."
+  },
+  "servers": [
+    {
+      "url": "https://elowalls.com"
+    },
+    {
+      "url": "http://localhost:3000"
+    }
+  ],
+  "paths": {
+    "/api/v1/home": {
+      "get": {
+        "summary": "Render sections in order. The new section is a marker to load wallpapers.",
+        "operationId": "getApiV1Home",
+        "parameters": [],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Render sections in order. The new section is a marker to load wallpapers.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "example": "public, max-age=30, s-maxage=30, stale-while-revalidate=300"
+                }
+              },
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "key": {
+                                "type": "string",
+                                "const": "todays_drop"
+                              },
+                              "title": {
+                                "type": "string"
+                              },
+                              "date": {
+                                "type": "string"
+                              },
+                              "isToday": {
+                                "type": "boolean"
+                              },
+                              "cards": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "type": "string",
+                                      "format": "uuid",
+                                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                                    },
+                                    "slug": {
+                                      "type": "string"
+                                    },
+                                    "title": {
+                                      "type": "string"
+                                    },
+                                    "tier": {
+                                      "type": "string",
+                                      "enum": [
+                                        "free",
+                                        "unlock",
+                                        "exclusive"
+                                      ]
+                                    },
+                                    "picture": {
+                                      "type": "object",
+                                      "properties": {
+                                        "sources": {
+                                          "type": "array",
+                                          "items": {
+                                            "type": "object",
+                                            "properties": {
+                                              "type": {
+                                                "type": "string"
+                                              },
+                                              "srcSet": {
+                                                "type": "string"
+                                              }
+                                            },
+                                            "required": [
+                                              "type",
+                                              "srcSet"
+                                            ]
+                                          }
+                                        },
+                                        "src": {
+                                          "type": "string"
+                                        },
+                                        "srcSet": {
+                                          "type": "string"
+                                        },
+                                        "width": {
+                                          "type": "integer",
+                                          "minimum": -9007199254740991,
+                                          "maximum": 9007199254740991
+                                        },
+                                        "height": {
+                                          "type": "integer",
+                                          "minimum": -9007199254740991,
+                                          "maximum": 9007199254740991
+                                        }
+                                      },
+                                      "required": [
+                                        "sources",
+                                        "src",
+                                        "srcSet",
+                                        "width",
+                                        "height"
+                                      ]
+                                    },
+                                    "placeholder": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "slug",
+                                    "title",
+                                    "tier",
+                                    "picture",
+                                    "placeholder"
+                                  ]
+                                }
+                              }
+                            },
+                            "required": [
+                              "key",
+                              "title",
+                              "date",
+                              "isToday",
+                              "cards"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "key": {
+                                "type": "string",
+                                "enum": [
+                                  "trending",
+                                  "editors_picks"
+                                ]
+                              },
+                              "title": {
+                                "type": "string"
+                              },
+                              "cards": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "type": "string",
+                                      "format": "uuid",
+                                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                                    },
+                                    "slug": {
+                                      "type": "string"
+                                    },
+                                    "title": {
+                                      "type": "string"
+                                    },
+                                    "tier": {
+                                      "type": "string",
+                                      "enum": [
+                                        "free",
+                                        "unlock",
+                                        "exclusive"
+                                      ]
+                                    },
+                                    "picture": {
+                                      "type": "object",
+                                      "properties": {
+                                        "sources": {
+                                          "type": "array",
+                                          "items": {
+                                            "type": "object",
+                                            "properties": {
+                                              "type": {
+                                                "type": "string"
+                                              },
+                                              "srcSet": {
+                                                "type": "string"
+                                              }
+                                            },
+                                            "required": [
+                                              "type",
+                                              "srcSet"
+                                            ]
+                                          }
+                                        },
+                                        "src": {
+                                          "type": "string"
+                                        },
+                                        "srcSet": {
+                                          "type": "string"
+                                        },
+                                        "width": {
+                                          "type": "integer",
+                                          "minimum": -9007199254740991,
+                                          "maximum": 9007199254740991
+                                        },
+                                        "height": {
+                                          "type": "integer",
+                                          "minimum": -9007199254740991,
+                                          "maximum": 9007199254740991
+                                        }
+                                      },
+                                      "required": [
+                                        "sources",
+                                        "src",
+                                        "srcSet",
+                                        "width",
+                                        "height"
+                                      ]
+                                    },
+                                    "placeholder": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "slug",
+                                    "title",
+                                    "tier",
+                                    "picture",
+                                    "placeholder"
+                                  ]
+                                }
+                              }
+                            },
+                            "required": [
+                              "key",
+                              "title",
+                              "cards"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "key": {
+                                "type": "string",
+                                "const": "collections"
+                              },
+                              "title": {
+                                "type": "string"
+                              },
+                              "items": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "slug": {
+                                      "type": "string"
+                                    },
+                                    "title": {
+                                      "type": "string"
+                                    },
+                                    "kind": {
+                                      "type": "string",
+                                      "enum": [
+                                        "collection",
+                                        "pack"
+                                      ]
+                                    },
+                                    "count": {
+                                      "type": "integer",
+                                      "minimum": -9007199254740991,
+                                      "maximum": 9007199254740991
+                                    },
+                                    "coverUrl": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "slug",
+                                    "title",
+                                    "kind",
+                                    "count",
+                                    "coverUrl"
+                                  ]
+                                }
+                              }
+                            },
+                            "required": [
+                              "key",
+                              "title",
+                              "items"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "key": {
+                                "type": "string",
+                                "const": "colors"
+                              },
+                              "title": {
+                                "type": "string"
+                              },
+                              "items": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "name": {
+                                      "type": "string"
+                                    },
+                                    "slug": {
+                                      "type": "string"
+                                    },
+                                    "hex": {
+                                      "type": "string"
+                                    },
+                                    "count": {
+                                      "type": "integer",
+                                      "minimum": -9007199254740991,
+                                      "maximum": 9007199254740991
+                                    }
+                                  },
+                                  "required": [
+                                    "name",
+                                    "slug",
+                                    "hex",
+                                    "count"
+                                  ]
+                                }
+                              }
+                            },
+                            "required": [
+                              "key",
+                              "title",
+                              "items"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "key": {
+                                "type": "string",
+                                "const": "new"
+                              },
+                              "title": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "key",
+                              "title"
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                },
+                "example": {
+                  "data": [
+                    {
+                      "key": "todays_drop",
+                      "title": "Latest drop",
+                      "date": "2026-12-01",
+                      "isToday": false,
+                      "cards": [
+                        {
+                          "id": "01a2c68d-6a49-7b96-88ae-84cbea2b9a12",
+                          "slug": "gallery-test-4",
+                          "title": "Gallery test 4",
+                          "tier": "free",
+                          "picture": {
+                            "sources": [
+                              {
+                                "type": "image/avif",
+                                "srcSet": "https://cdn.e2e.test/test/wallpapers/uncategorized/01a2c68d-6a49-7b96-88ae-84cbea2b9a12/thumb-00000004.avif 400w, https://cdn.e2e.test/test/wallpapers/uncategorized/01a2c68d-6a49-7b96-88ae-84cbea2b9a12/preview-00000004.avif 1080w"
+                              }
+                            ],
+                            "src": "https://cdn.e2e.test/test/wallpapers/uncategorized/01a2c68d-6a49-7b96-88ae-84cbea2b9a12/preview-00000004.webp",
+                            "srcSet": "https://cdn.e2e.test/test/wallpapers/uncategorized/01a2c68d-6a49-7b96-88ae-84cbea2b9a12/thumb-00000004.webp 400w, https://cdn.e2e.test/test/wallpapers/uncategorized/01a2c68d-6a49-7b96-88ae-84cbea2b9a12/preview-00000004.webp 1080w",
+                            "width": 1080,
+                            "height": 2341
+                          },
+                          "placeholder": null
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "internal_error"
+          }
+        },
+        "x-rate-limit": "—"
+      }
+    },
+    "/api/v1/config": {
+      "get": {
+        "summary": "Read current Android settings. See config/remote-config.md.",
+        "operationId": "getApiV1Config",
+        "parameters": [],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Read current Android settings. See config/remote-config.md.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "example": "no-store"
+                }
+              },
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "flags": {
+                          "type": "object",
+                          "propertyNames": {
+                            "type": "string",
+                            "pattern": "^[a-z][a-z0-9_]{0,39}$"
+                          },
+                          "additionalProperties": {
+                            "type": "boolean"
+                          }
+                        },
+                        "placements": {
+                          "maxItems": 3,
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "enum": [
+                              "home_grid",
+                              "listing_grid",
+                              "below_related"
+                            ]
+                          }
+                        },
+                        "minimumVersion": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 2100000000
+                        },
+                        "updateMessage": {
+                          "type": "string",
+                          "maxLength": 300
+                        },
+                        "playStoreUrl": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "format": "starts_with",
+                              "pattern": "^https:\\/\\/play\\.google\\.com\\/.*"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "flags",
+                        "placements",
+                        "minimumVersion",
+                        "updateMessage",
+                        "playStoreUrl"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                },
+                "example": {
+                  "data": {
+                    "flags": {},
+                    "placements": [],
+                    "minimumVersion": 1,
+                    "updateMessage": "",
+                    "playStoreUrl": null
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "internal_error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-rate-limit": "—"
+      }
+    },
+    "/api/v1/wallpapers": {
+      "get": {
+        "summary": "Filter and sort public cards.",
+        "operationId": "getApiV1Wallpapers",
+        "parameters": [
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 80,
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+            }
+          },
+          {
+            "name": "collection",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 80,
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+            }
+          },
+          {
+            "name": "color",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 80,
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+            }
+          },
+          {
+            "name": "tag",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 80,
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+            }
+          },
+          {
+            "name": "device",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "phone",
+                "desktop"
+              ]
+            }
+          },
+          {
+            "name": "tier",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "free",
+                "unlock",
+                "exclusive"
+              ]
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            }
+          },
+          {
+            "name": "ids",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "1–100 comma-separated UUIDs"
+            }
+          },
+          {
+            "name": "date",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "new",
+                "trending",
+                "popular"
+              ]
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 500
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 60
+            }
+          }
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Filter and sort public cards.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "example": "public, max-age=30, s-maxage=30, stale-while-revalidate=300"
+                }
+              },
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "format": "uuid",
+                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                          },
+                          "slug": {
+                            "type": "string"
+                          },
+                          "title": {
+                            "type": "string"
+                          },
+                          "tier": {
+                            "type": "string",
+                            "enum": [
+                              "free",
+                              "unlock",
+                              "exclusive"
+                            ]
+                          },
+                          "picture": {
+                            "type": "object",
+                            "properties": {
+                              "sources": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "type": {
+                                      "type": "string"
+                                    },
+                                    "srcSet": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "type",
+                                    "srcSet"
+                                  ]
+                                }
+                              },
+                              "src": {
+                                "type": "string"
+                              },
+                              "srcSet": {
+                                "type": "string"
+                              },
+                              "width": {
+                                "type": "integer",
+                                "minimum": -9007199254740991,
+                                "maximum": 9007199254740991
+                              },
+                              "height": {
+                                "type": "integer",
+                                "minimum": -9007199254740991,
+                                "maximum": 9007199254740991
+                              }
+                            },
+                            "required": [
+                              "sources",
+                              "src",
+                              "srcSet",
+                              "width",
+                              "height"
+                            ]
+                          },
+                          "placeholder": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "slug",
+                          "title",
+                          "tier",
+                          "picture",
+                          "placeholder"
+                        ]
+                      }
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "page": {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        },
+                        "pageSize": {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        },
+                        "total": {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        },
+                        "totalPages": {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        }
+                      },
+                      "required": [
+                        "page",
+                        "pageSize",
+                        "total",
+                        "totalPages"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ]
+                },
+                "example": {
+                  "data": [
+                    {
+                      "id": "01a2c68d-6a49-7b96-88ae-84cbea2b9a12",
+                      "slug": "gallery-test-4",
+                      "title": "Gallery test 4",
+                      "tier": "free",
+                      "picture": {
+                        "sources": [
+                          {
+                            "type": "image/avif",
+                            "srcSet": "https://cdn.e2e.test/test/wallpapers/uncategorized/01a2c68d-6a49-7b96-88ae-84cbea2b9a12/thumb-00000004.avif 400w, https://cdn.e2e.test/test/wallpapers/uncategorized/01a2c68d-6a49-7b96-88ae-84cbea2b9a12/preview-00000004.avif 1080w"
+                          }
+                        ],
+                        "src": "https://cdn.e2e.test/test/wallpapers/uncategorized/01a2c68d-6a49-7b96-88ae-84cbea2b9a12/preview-00000004.webp",
+                        "srcSet": "https://cdn.e2e.test/test/wallpapers/uncategorized/01a2c68d-6a49-7b96-88ae-84cbea2b9a12/thumb-00000004.webp 400w, https://cdn.e2e.test/test/wallpapers/uncategorized/01a2c68d-6a49-7b96-88ae-84cbea2b9a12/preview-00000004.webp 1080w",
+                        "width": 1080,
+                        "height": 2341
+                      },
+                      "placeholder": null
+                    }
+                  ],
+                  "meta": {
+                    "page": 1,
+                    "pageSize": 24,
+                    "total": 1,
+                    "totalPages": 1
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "internal_error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-rate-limit": "—"
+      }
+    },
+    "/api/v1/search": {
+      "get": {
+        "summary": "Search the catalogue using the same handler as wallpapers.",
+        "operationId": "getApiV1Search",
+        "parameters": [
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 80,
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+            }
+          },
+          {
+            "name": "collection",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 80,
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+            }
+          },
+          {
+            "name": "color",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 80,
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+            }
+          },
+          {
+            "name": "tag",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 80,
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+            }
+          },
+          {
+            "name": "device",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "phone",
+                "desktop"
+              ]
+            }
+          },
+          {
+            "name": "tier",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "free",
+                "unlock",
+                "exclusive"
+              ]
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            }
+          },
+          {
+            "name": "ids",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "1–100 comma-separated UUIDs"
+            }
+          },
+          {
+            "name": "date",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "new",
+                "trending",
+                "popular"
+              ]
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 500
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 60
+            }
+          }
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Search the catalogue using the same handler as wallpapers.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "example": "public, max-age=30, s-maxage=30, stale-while-revalidate=300"
+                }
+              },
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "format": "uuid",
+                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                          },
+                          "slug": {
+                            "type": "string"
+                          },
+                          "title": {
+                            "type": "string"
+                          },
+                          "tier": {
+                            "type": "string",
+                            "enum": [
+                              "free",
+                              "unlock",
+                              "exclusive"
+                            ]
+                          },
+                          "picture": {
+                            "type": "object",
+                            "properties": {
+                              "sources": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "type": {
+                                      "type": "string"
+                                    },
+                                    "srcSet": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "type",
+                                    "srcSet"
+                                  ]
+                                }
+                              },
+                              "src": {
+                                "type": "string"
+                              },
+                              "srcSet": {
+                                "type": "string"
+                              },
+                              "width": {
+                                "type": "integer",
+                                "minimum": -9007199254740991,
+                                "maximum": 9007199254740991
+                              },
+                              "height": {
+                                "type": "integer",
+                                "minimum": -9007199254740991,
+                                "maximum": 9007199254740991
+                              }
+                            },
+                            "required": [
+                              "sources",
+                              "src",
+                              "srcSet",
+                              "width",
+                              "height"
+                            ]
+                          },
+                          "placeholder": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "slug",
+                          "title",
+                          "tier",
+                          "picture",
+                          "placeholder"
+                        ]
+                      }
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "page": {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        },
+                        "pageSize": {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        },
+                        "total": {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        },
+                        "totalPages": {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        }
+                      },
+                      "required": [
+                        "page",
+                        "pageSize",
+                        "total",
+                        "totalPages"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ]
+                },
+                "example": {
+                  "data": [
+                    {
+                      "id": "01a2c68d-6a49-7b96-88ae-84cbea2b9a12",
+                      "slug": "gallery-test-4",
+                      "title": "Gallery test 4",
+                      "tier": "free",
+                      "picture": {
+                        "sources": [
+                          {
+                            "type": "image/avif",
+                            "srcSet": "https://cdn.e2e.test/test/wallpapers/uncategorized/01a2c68d-6a49-7b96-88ae-84cbea2b9a12/thumb-00000004.avif 400w, https://cdn.e2e.test/test/wallpapers/uncategorized/01a2c68d-6a49-7b96-88ae-84cbea2b9a12/preview-00000004.avif 1080w"
+                          }
+                        ],
+                        "src": "https://cdn.e2e.test/test/wallpapers/uncategorized/01a2c68d-6a49-7b96-88ae-84cbea2b9a12/preview-00000004.webp",
+                        "srcSet": "https://cdn.e2e.test/test/wallpapers/uncategorized/01a2c68d-6a49-7b96-88ae-84cbea2b9a12/thumb-00000004.webp 400w, https://cdn.e2e.test/test/wallpapers/uncategorized/01a2c68d-6a49-7b96-88ae-84cbea2b9a12/preview-00000004.webp 1080w",
+                        "width": 1080,
+                        "height": 2341
+                      },
+                      "placeholder": null
+                    }
+                  ],
+                  "meta": {
+                    "page": 1,
+                    "pageSize": 24,
+                    "total": 1,
+                    "totalPages": 1
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "internal_error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-rate-limit": "—"
+      }
+    },
+    "/api/v1/wallpapers/{id}": {
+      "get": {
+        "summary": "Read published detail by UUID or slug.",
+        "operationId": "getApiV1WallpapersId",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Read published detail by UUID or slug.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "example": "no-store"
+                }
+              },
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                        },
+                        "slug": {
+                          "type": "string"
+                        },
+                        "title": {
+                          "type": "string"
+                        },
+                        "tier": {
+                          "type": "string",
+                          "enum": [
+                            "free",
+                            "unlock",
+                            "exclusive"
+                          ]
+                        },
+                        "picture": {
+                          "type": "object",
+                          "properties": {
+                            "sources": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "type": {
+                                    "type": "string"
+                                  },
+                                  "srcSet": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "type",
+                                  "srcSet"
+                                ]
+                              }
+                            },
+                            "src": {
+                              "type": "string"
+                            },
+                            "srcSet": {
+                              "type": "string"
+                            },
+                            "width": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991
+                            },
+                            "height": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991
+                            }
+                          },
+                          "required": [
+                            "sources",
+                            "src",
+                            "srcSet",
+                            "width",
+                            "height"
+                          ]
+                        },
+                        "placeholder": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "description": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "devices": {
+                          "type": "string",
+                          "enum": [
+                            "phone",
+                            "desktop",
+                            "both"
+                          ]
+                        },
+                        "orientation": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "enum": [
+                                "portrait",
+                                "landscape",
+                                "square"
+                              ]
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "width": {
+                          "anyOf": [
+                            {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "height": {
+                          "anyOf": [
+                            {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "publishedAt": {
+                          "type": "string"
+                        },
+                        "category": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "name": {
+                                  "type": "string"
+                                },
+                                "slug": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "name",
+                                "slug"
+                              ]
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "tags": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "name": {
+                                "type": "string"
+                              },
+                              "slug": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "name",
+                              "slug"
+                            ]
+                          }
+                        },
+                        "colors": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "name": {
+                                "type": "string"
+                              },
+                              "slug": {
+                                "type": "string"
+                              },
+                              "hex": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "name",
+                              "slug",
+                              "hex"
+                            ]
+                          }
+                        },
+                        "palette": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "hex": {
+                                "type": "string"
+                              },
+                              "share": {
+                                "type": "number"
+                              }
+                            },
+                            "required": [
+                              "hex",
+                              "share"
+                            ]
+                          }
+                        },
+                        "ogImage": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "seoTitle": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "seoDescription": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "downloads": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "variant": {
+                                "type": "string",
+                                "enum": [
+                                  "phone_max",
+                                  "phone",
+                                  "phone_hd",
+                                  "desktop",
+                                  "original"
+                                ]
+                              },
+                              "label": {
+                                "type": "string"
+                              },
+                              "width": {
+                                "type": "integer",
+                                "minimum": -9007199254740991,
+                                "maximum": 9007199254740991
+                              },
+                              "height": {
+                                "type": "integer",
+                                "minimum": -9007199254740991,
+                                "maximum": 9007199254740991
+                              },
+                              "bytes": {
+                                "type": "integer",
+                                "minimum": -9007199254740991,
+                                "maximum": 9007199254740991
+                              },
+                              "format": {
+                                "type": "string"
+                              },
+                              "url": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "variant",
+                              "label",
+                              "width",
+                              "height",
+                              "bytes",
+                              "format",
+                              "url"
+                            ]
+                          }
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "slug",
+                        "title",
+                        "tier",
+                        "picture",
+                        "placeholder",
+                        "description",
+                        "devices",
+                        "orientation",
+                        "width",
+                        "height",
+                        "publishedAt",
+                        "category",
+                        "tags",
+                        "colors",
+                        "palette",
+                        "ogImage",
+                        "seoTitle",
+                        "seoDescription",
+                        "downloads"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                },
+                "example": {
+                  "data": {
+                    "id": "01a2c68d-6a49-7b96-88ae-84cbea2b9a12",
+                    "slug": "gallery-test-4",
+                    "title": "Gallery test 4",
+                    "description": null,
+                    "tier": "free",
+                    "devices": "phone",
+                    "orientation": "portrait",
+                    "width": 1290,
+                    "height": 2796,
+                    "publishedAt": "2026-12-01T12:04:00.000Z",
+                    "category": null,
+                    "tags": [],
+                    "colors": [
+                      {
+                        "name": "Midnight blue",
+                        "slug": "midnight-blue",
+                        "hex": "#0B1A3A"
+                      },
+                      {
+                        "name": "Gold",
+                        "slug": "gold",
+                        "hex": "#D9A441"
+                      }
+                    ],
+                    "palette": [
+                      {
+                        "hex": "#1b2a4a",
+                        "share": 0.6
+                      },
+                      {
+                        "hex": "#d9a441",
+                        "share": 0.4
+                      }
+                    ],
+                    "picture": {
+                      "sources": [
+                        {
+                          "type": "image/avif",
+                          "srcSet": "https://cdn.e2e.test/test/wallpapers/uncategorized/01a2c68d-6a49-7b96-88ae-84cbea2b9a12/thumb-00000004.avif 400w, https://cdn.e2e.test/test/wallpapers/uncategorized/01a2c68d-6a49-7b96-88ae-84cbea2b9a12/preview-00000004.avif 1080w"
+                        }
+                      ],
+                      "src": "https://cdn.e2e.test/test/wallpapers/uncategorized/01a2c68d-6a49-7b96-88ae-84cbea2b9a12/preview-00000004.webp",
+                      "srcSet": "https://cdn.e2e.test/test/wallpapers/uncategorized/01a2c68d-6a49-7b96-88ae-84cbea2b9a12/thumb-00000004.webp 400w, https://cdn.e2e.test/test/wallpapers/uncategorized/01a2c68d-6a49-7b96-88ae-84cbea2b9a12/preview-00000004.webp 1080w",
+                      "width": 1080,
+                      "height": 2341
+                    },
+                    "placeholder": null,
+                    "ogImage": "https://cdn.e2e.test/test/wallpapers/uncategorized/01a2c68d-6a49-7b96-88ae-84cbea2b9a12/og-00000004.jpg",
+                    "seoTitle": null,
+                    "seoDescription": null,
+                    "downloads": [
+                      {
+                        "variant": "phone",
+                        "label": "Phone",
+                        "width": 1290,
+                        "height": 2796,
+                        "bytes": 1000,
+                        "format": "jpeg",
+                        "url": "/api/v1/wallpapers/01a2c68d-6a49-7b96-88ae-84cbea2b9a12/download?variant=phone"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not_found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "internal_error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-rate-limit": "—"
+      }
+    },
+    "/api/v1/wallpapers/{id}/related": {
+      "get": {
+        "summary": "Find similar cards and optional collection context by UUID or slug.",
+        "operationId": "getApiV1WallpapersIdRelated",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Find similar cards and optional collection context by UUID or slug.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "example": "no-store"
+                }
+              },
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "related": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "format": "uuid",
+                                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                              },
+                              "slug": {
+                                "type": "string"
+                              },
+                              "title": {
+                                "type": "string"
+                              },
+                              "tier": {
+                                "type": "string",
+                                "enum": [
+                                  "free",
+                                  "unlock",
+                                  "exclusive"
+                                ]
+                              },
+                              "picture": {
+                                "type": "object",
+                                "properties": {
+                                  "sources": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "type": {
+                                          "type": "string"
+                                        },
+                                        "srcSet": {
+                                          "type": "string"
+                                        }
+                                      },
+                                      "required": [
+                                        "type",
+                                        "srcSet"
+                                      ]
+                                    }
+                                  },
+                                  "src": {
+                                    "type": "string"
+                                  },
+                                  "srcSet": {
+                                    "type": "string"
+                                  },
+                                  "width": {
+                                    "type": "integer",
+                                    "minimum": -9007199254740991,
+                                    "maximum": 9007199254740991
+                                  },
+                                  "height": {
+                                    "type": "integer",
+                                    "minimum": -9007199254740991,
+                                    "maximum": 9007199254740991
+                                  }
+                                },
+                                "required": [
+                                  "sources",
+                                  "src",
+                                  "srcSet",
+                                  "width",
+                                  "height"
+                                ]
+                              },
+                              "placeholder": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "slug",
+                              "title",
+                              "tier",
+                              "picture",
+                              "placeholder"
+                            ]
+                          }
+                        },
+                        "collection": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "slug": {
+                                  "type": "string"
+                                },
+                                "title": {
+                                  "type": "string"
+                                },
+                                "kind": {
+                                  "type": "string",
+                                  "enum": [
+                                    "collection",
+                                    "pack"
+                                  ]
+                                },
+                                "cards": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "id": {
+                                        "type": "string",
+                                        "format": "uuid",
+                                        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                                      },
+                                      "slug": {
+                                        "type": "string"
+                                      },
+                                      "title": {
+                                        "type": "string"
+                                      },
+                                      "tier": {
+                                        "type": "string",
+                                        "enum": [
+                                          "free",
+                                          "unlock",
+                                          "exclusive"
+                                        ]
+                                      },
+                                      "picture": {
+                                        "type": "object",
+                                        "properties": {
+                                          "sources": {
+                                            "type": "array",
+                                            "items": {
+                                              "type": "object",
+                                              "properties": {
+                                                "type": {
+                                                  "type": "string"
+                                                },
+                                                "srcSet": {
+                                                  "type": "string"
+                                                }
+                                              },
+                                              "required": [
+                                                "type",
+                                                "srcSet"
+                                              ]
+                                            }
+                                          },
+                                          "src": {
+                                            "type": "string"
+                                          },
+                                          "srcSet": {
+                                            "type": "string"
+                                          },
+                                          "width": {
+                                            "type": "integer",
+                                            "minimum": -9007199254740991,
+                                            "maximum": 9007199254740991
+                                          },
+                                          "height": {
+                                            "type": "integer",
+                                            "minimum": -9007199254740991,
+                                            "maximum": 9007199254740991
+                                          }
+                                        },
+                                        "required": [
+                                          "sources",
+                                          "src",
+                                          "srcSet",
+                                          "width",
+                                          "height"
+                                        ]
+                                      },
+                                      "placeholder": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ]
+                                      }
+                                    },
+                                    "required": [
+                                      "id",
+                                      "slug",
+                                      "title",
+                                      "tier",
+                                      "picture",
+                                      "placeholder"
+                                    ]
+                                  }
+                                }
+                              },
+                              "required": [
+                                "slug",
+                                "title",
+                                "kind",
+                                "cards"
+                              ]
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "related",
+                        "collection"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                },
+                "example": {
+                  "data": {
+                    "related": [],
+                    "collection": null
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not_found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "internal_error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-rate-limit": "—"
+      }
+    },
+    "/api/v1/wallpapers/{id}/download": {
+      "get": {
+        "summary": "Request an available size by UUID. Strip credentials on cross-host redirect.",
+        "operationId": "getApiV1WallpapersIdDownload",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            }
+          },
+          {
+            "name": "variant",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "phone_max",
+                "phone",
+                "phone_hd",
+                "desktop",
+                "original"
+              ]
+            }
+          },
+          {
+            "name": "src",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]{1,32}$"
+            }
+          },
+          {
+            "name": "p",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,64}$"
+            }
+          }
+        ],
+        "security": [
+          {
+            "session": []
+          },
+          {
+            "device": []
+          },
+          {}
+        ],
+        "responses": {
+          "302": {
+            "description": "Request an available size by UUID. Strip credentials on cross-host redirect.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "example": "no-store"
+                }
+              },
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Location": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "format": "uri"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "bad_request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not_found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "internal_error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "service_unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-rate-limit": "—"
+      }
+    },
+    "/api/v1/wallpapers/{id}/unlock": {
+      "post": {
+        "summary": "Start empty for an Unlock-tier UUID. A 202 sponsor reply returns sessionId, seconds and card. Submit the returned sessionId to finish. See monetization/model.md.",
+        "operationId": "postApiV1WallpapersIdUnlock",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            }
+          },
+          {
+            "name": "X-Device-Platform",
+            "in": "header",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ios",
+                "android",
+                "web"
+              ]
+            }
+          }
+        ],
+        "security": [
+          {
+            "session": []
+          },
+          {
+            "device": []
+          },
+          {}
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "sessionId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  }
+                }
+              },
+              "example": {}
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Start empty for an Unlock-tier UUID. A 202 sponsor reply returns sessionId, seconds and card. Submit the returned sessionId to finish. See monetization/model.md.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "example": "no-store"
+                }
+              },
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "status": {
+                              "type": "string",
+                              "const": "member"
+                            }
+                          },
+                          "required": [
+                            "status"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "status": {
+                              "type": "string",
+                              "const": "needs_sign_in"
+                            }
+                          },
+                          "required": [
+                            "status"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "status": {
+                              "type": "string",
+                              "const": "quota_reached"
+                            },
+                            "quota": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991
+                            },
+                            "resetsAt": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "status",
+                            "quota",
+                            "resetsAt"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "status": {
+                              "type": "string",
+                              "const": "unlocked"
+                            },
+                            "expiresAt": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "status",
+                            "expiresAt"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "status": {
+                              "type": "string",
+                              "const": "too_early"
+                            },
+                            "secondsLeft": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991
+                            }
+                          },
+                          "required": [
+                            "status",
+                            "secondsLeft"
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                },
+                "example": {
+                  "data": {
+                    "status": "needs_sign_in"
+                  }
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Timed sponsor session",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "status": {
+                          "type": "string",
+                          "const": "sponsor"
+                        },
+                        "sessionId": {
+                          "type": "string",
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                        },
+                        "seconds": {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        },
+                        "card": {
+                          "type": "object",
+                          "properties": {
+                            "title": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "line": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "cta": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "href": {
+                              "type": "string"
+                            },
+                            "imageUrl": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "iconUrl": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "title",
+                            "line",
+                            "cta",
+                            "href",
+                            "imageUrl",
+                            "iconUrl"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "status",
+                        "sessionId",
+                        "seconds",
+                        "card"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not_found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limited",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "internal_error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-rate-limit": "30/min"
+      }
+    },
+    "/api/v1/categories": {
+      "get": {
+        "summary": "List ordered active categories. Use the category slug as a wallpaper filter.",
+        "operationId": "getApiV1Categories",
+        "parameters": [],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "List ordered active categories. Use the category slug as a wallpaper filter.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "example": "public, max-age=30, s-maxage=30, stale-while-revalidate=300"
+                }
+              },
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string"
+                          },
+                          "slug": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "name",
+                          "slug"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                },
+                "example": {
+                  "data": [
+                    {
+                      "name": "Painterly",
+                      "slug": "painterly"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "internal_error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-rate-limit": "—"
+      }
+    },
+    "/api/v1/colors": {
+      "get": {
+        "summary": "List available color buckets with counts.",
+        "operationId": "getApiV1Colors",
+        "parameters": [],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "List available color buckets with counts.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "example": "public, max-age=30, s-maxage=30, stale-while-revalidate=300"
+                }
+              },
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string"
+                          },
+                          "slug": {
+                            "type": "string"
+                          },
+                          "hex": {
+                            "type": "string"
+                          },
+                          "count": {
+                            "type": "integer",
+                            "minimum": -9007199254740991,
+                            "maximum": 9007199254740991
+                          }
+                        },
+                        "required": [
+                          "name",
+                          "slug",
+                          "hex",
+                          "count"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                },
+                "example": {
+                  "data": [
+                    {
+                      "slug": "midnight-blue",
+                      "name": "Midnight blue",
+                      "hex": "#0B1A3A",
+                      "count": 36
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "internal_error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-rate-limit": "—"
+      }
+    },
+    "/api/v1/collections": {
+      "get": {
+        "summary": "Browse published groups. Empty groups may be absent.",
+        "operationId": "getApiV1Collections",
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "pack",
+                "collection"
+              ]
+            }
+          }
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Browse published groups. Empty groups may be absent.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "example": "public, max-age=30, s-maxage=30, stale-while-revalidate=300"
+                }
+              },
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "slug": {
+                            "type": "string"
+                          },
+                          "title": {
+                            "type": "string"
+                          },
+                          "kind": {
+                            "type": "string",
+                            "enum": [
+                              "collection",
+                              "pack"
+                            ]
+                          },
+                          "count": {
+                            "type": "integer",
+                            "minimum": -9007199254740991,
+                            "maximum": 9007199254740991
+                          },
+                          "coverUrl": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "slug",
+                          "title",
+                          "kind",
+                          "count",
+                          "coverUrl"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                },
+                "example": {
+                  "data": []
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "internal_error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-rate-limit": "—"
+      }
+    },
+    "/api/v1/collections/{slug}": {
+      "get": {
+        "summary": "Read a collection or pack and its cards.",
+        "operationId": "getApiV1CollectionsSlug",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 500
+            }
+          }
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Read a collection or pack and its cards.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "example": "public, max-age=30, s-maxage=30, stale-while-revalidate=300"
+                }
+              },
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "slug": {
+                          "type": "string"
+                        },
+                        "title": {
+                          "type": "string"
+                        },
+                        "kind": {
+                          "type": "string",
+                          "enum": [
+                            "collection",
+                            "pack"
+                          ]
+                        },
+                        "id": {
+                          "type": "string",
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                        },
+                        "description": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "seoText": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "seoTitle": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "seoDescription": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "priceMinor": {
+                          "anyOf": [
+                            {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "wallpapers": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "format": "uuid",
+                                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                              },
+                              "slug": {
+                                "type": "string"
+                              },
+                              "title": {
+                                "type": "string"
+                              },
+                              "tier": {
+                                "type": "string",
+                                "enum": [
+                                  "free",
+                                  "unlock",
+                                  "exclusive"
+                                ]
+                              },
+                              "picture": {
+                                "type": "object",
+                                "properties": {
+                                  "sources": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "type": {
+                                          "type": "string"
+                                        },
+                                        "srcSet": {
+                                          "type": "string"
+                                        }
+                                      },
+                                      "required": [
+                                        "type",
+                                        "srcSet"
+                                      ]
+                                    }
+                                  },
+                                  "src": {
+                                    "type": "string"
+                                  },
+                                  "srcSet": {
+                                    "type": "string"
+                                  },
+                                  "width": {
+                                    "type": "integer",
+                                    "minimum": -9007199254740991,
+                                    "maximum": 9007199254740991
+                                  },
+                                  "height": {
+                                    "type": "integer",
+                                    "minimum": -9007199254740991,
+                                    "maximum": 9007199254740991
+                                  }
+                                },
+                                "required": [
+                                  "sources",
+                                  "src",
+                                  "srcSet",
+                                  "width",
+                                  "height"
+                                ]
+                              },
+                              "placeholder": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "slug",
+                              "title",
+                              "tier",
+                              "picture",
+                              "placeholder"
+                            ]
+                          }
+                        }
+                      },
+                      "required": [
+                        "slug",
+                        "title",
+                        "kind",
+                        "id",
+                        "description",
+                        "seoText",
+                        "seoTitle",
+                        "seoDescription",
+                        "priceMinor",
+                        "wallpapers"
+                      ]
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "page": {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        },
+                        "pageSize": {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        },
+                        "total": {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        },
+                        "totalPages": {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        }
+                      },
+                      "required": [
+                        "page",
+                        "pageSize",
+                        "total",
+                        "totalPages"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ]
+                },
+                "example": {
+                  "data": {
+                    "id": "01a2c68d-6a22-78be-85b7-b215bb698ee3",
+                    "slug": "blue-hour-pack",
+                    "title": "Blue hour pack",
+                    "kind": "pack",
+                    "description": "Twelve calm blue wallpapers for the hour after sunset.",
+                    "seoText": null,
+                    "seoTitle": null,
+                    "seoDescription": null,
+                    "priceMinor": 199,
+                    "wallpapers": []
+                  },
+                  "meta": {
+                    "page": 1,
+                    "pageSize": 24,
+                    "total": 0,
+                    "totalPages": 1
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not_found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "internal_error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-rate-limit": "—"
+      }
+    },
+    "/api/v1/drops/{date}": {
+      "get": {
+        "summary": "Browse a release day in the configured drop zone. Empty days return 404.",
+        "operationId": "getApiV1DropsDate",
+        "parameters": [
+          {
+            "name": "date",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 500
+            }
+          }
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Browse a release day in the configured drop zone. Empty days return 404.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "example": "public, max-age=30, s-maxage=30, stale-while-revalidate=300"
+                }
+              },
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "date": {
+                          "type": "string"
+                        },
+                        "timeZone": {
+                          "type": "string"
+                        },
+                        "previous": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "next": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "wallpapers": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "format": "uuid",
+                                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                              },
+                              "slug": {
+                                "type": "string"
+                              },
+                              "title": {
+                                "type": "string"
+                              },
+                              "tier": {
+                                "type": "string",
+                                "enum": [
+                                  "free",
+                                  "unlock",
+                                  "exclusive"
+                                ]
+                              },
+                              "picture": {
+                                "type": "object",
+                                "properties": {
+                                  "sources": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "type": {
+                                          "type": "string"
+                                        },
+                                        "srcSet": {
+                                          "type": "string"
+                                        }
+                                      },
+                                      "required": [
+                                        "type",
+                                        "srcSet"
+                                      ]
+                                    }
+                                  },
+                                  "src": {
+                                    "type": "string"
+                                  },
+                                  "srcSet": {
+                                    "type": "string"
+                                  },
+                                  "width": {
+                                    "type": "integer",
+                                    "minimum": -9007199254740991,
+                                    "maximum": 9007199254740991
+                                  },
+                                  "height": {
+                                    "type": "integer",
+                                    "minimum": -9007199254740991,
+                                    "maximum": 9007199254740991
+                                  }
+                                },
+                                "required": [
+                                  "sources",
+                                  "src",
+                                  "srcSet",
+                                  "width",
+                                  "height"
+                                ]
+                              },
+                              "placeholder": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "slug",
+                              "title",
+                              "tier",
+                              "picture",
+                              "placeholder"
+                            ]
+                          }
+                        }
+                      },
+                      "required": [
+                        "date",
+                        "timeZone",
+                        "previous",
+                        "next",
+                        "wallpapers"
+                      ]
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "page": {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        },
+                        "pageSize": {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        },
+                        "total": {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        },
+                        "totalPages": {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        }
+                      },
+                      "required": [
+                        "page",
+                        "pageSize",
+                        "total",
+                        "totalPages"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ]
+                },
+                "example": {
+                  "data": {
+                    "date": "2026-12-01",
+                    "timeZone": "Asia/Karachi",
+                    "previous": null,
+                    "next": null,
+                    "wallpapers": [
+                      {
+                        "id": "01a2c68d-6a49-7b96-88ae-84cbea2b9a12",
+                        "slug": "gallery-test-4",
+                        "title": "Gallery test 4",
+                        "tier": "free",
+                        "picture": {
+                          "sources": [
+                            {
+                              "type": "image/avif",
+                              "srcSet": "https://cdn.e2e.test/test/wallpapers/uncategorized/01a2c68d-6a49-7b96-88ae-84cbea2b9a12/thumb-00000004.avif 400w, https://cdn.e2e.test/test/wallpapers/uncategorized/01a2c68d-6a49-7b96-88ae-84cbea2b9a12/preview-00000004.avif 1080w"
+                            }
+                          ],
+                          "src": "https://cdn.e2e.test/test/wallpapers/uncategorized/01a2c68d-6a49-7b96-88ae-84cbea2b9a12/preview-00000004.webp",
+                          "srcSet": "https://cdn.e2e.test/test/wallpapers/uncategorized/01a2c68d-6a49-7b96-88ae-84cbea2b9a12/thumb-00000004.webp 400w, https://cdn.e2e.test/test/wallpapers/uncategorized/01a2c68d-6a49-7b96-88ae-84cbea2b9a12/preview-00000004.webp 1080w",
+                          "width": 1080,
+                          "height": 2341
+                        },
+                        "placeholder": null
+                      }
+                    ]
+                  },
+                  "meta": {
+                    "page": 1,
+                    "pageSize": 24,
+                    "total": 1,
+                    "totalPages": 1
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "bad_request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not_found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "internal_error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-rate-limit": "—"
+      }
+    },
+    "/api/v1/me": {
+      "get": {
+        "summary": "Read the signed-in profile.",
+        "operationId": "getApiV1Me",
+        "parameters": [],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Read the signed-in profile.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "example": "no-store"
+                }
+              },
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "email": {
+                          "type": "string"
+                        },
+                        "emailVerified": {
+                          "type": "boolean"
+                        },
+                        "createdAt": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "name",
+                        "email",
+                        "emailVerified",
+                        "createdAt"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                },
+                "example": {
+                  "data": {
+                    "id": "01942000-0000-7000-8000-000000000001",
+                    "name": "Demo",
+                    "email": "viewer@example.test",
+                    "emailVerified": false,
+                    "createdAt": "2026-12-01T00:00:00.000Z"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "internal_error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-rate-limit": "—"
+      },
+      "delete": {
+        "summary": "Delete the visitor account after password confirmation. The required JSON field is password, supplied privately by the visitor. Never automate retries.",
+        "operationId": "deleteApiV1Me",
+        "parameters": [],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "password": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  }
+                },
+                "required": [
+                  "password"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Delete the visitor account after password confirmation. The required JSON field is password, supplied privately by the visitor. Never automate retries.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "example": "no-store"
+                }
+              },
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "deleted": {
+                          "type": "boolean",
+                          "const": true
+                        }
+                      },
+                      "required": [
+                        "deleted"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                },
+                "example": {
+                  "data": {
+                    "deleted": true
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "bad_request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "validation_error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "internal_error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-rate-limit": "—"
+      }
+    },
+    "/api/v1/me/downloads": {
+      "get": {
+        "summary": "Return up to 50 recent downloads. Hidden items have null wallpaper.",
+        "operationId": "getApiV1MeDownloads",
+        "parameters": [],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Return up to 50 recent downloads. Hidden items have null wallpaper.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "example": "no-store"
+                }
+              },
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "at": {
+                            "type": "string"
+                          },
+                          "variant": {
+                            "type": "string"
+                          },
+                          "wallpaper": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "slug": {
+                                    "type": "string"
+                                  },
+                                  "title": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "slug",
+                                  "title"
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "at",
+                          "variant",
+                          "wallpaper"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                },
+                "example": {
+                  "data": [
+                    {
+                      "at": "2026-12-01T00:00:00.000Z",
+                      "variant": "phone",
+                      "wallpaper": {
+                        "slug": "gallery-test-4",
+                        "title": "Gallery test 4"
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "internal_error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-rate-limit": "—"
+      }
+    },
+    "/api/v1/me/export": {
+      "get": {
+        "summary": "Download account.json as an attachment. Nested records are opaque private export data, not an entitlement API.",
+        "operationId": "getApiV1MeExport",
+        "parameters": [],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Download account.json as an attachment. Nested records are opaque private export data, not an entitlement API.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "example": "no-store"
+                }
+              },
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "user": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string",
+                                  "format": "uuid",
+                                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                                },
+                                "name": {
+                                  "type": "string"
+                                },
+                                "email": {
+                                  "type": "string"
+                                },
+                                "emailVerified": {
+                                  "type": "boolean"
+                                },
+                                "createdAt": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "name",
+                                "email",
+                                "emailVerified",
+                                "createdAt"
+                              ]
+                            },
+                            "access": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "propertyNames": {
+                                  "type": "string"
+                                },
+                                "additionalProperties": {}
+                              }
+                            },
+                            "orders": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "propertyNames": {
+                                  "type": "string"
+                                },
+                                "additionalProperties": {}
+                              }
+                            },
+                            "history": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "propertyNames": {
+                                  "type": "string"
+                                },
+                                "additionalProperties": {}
+                              }
+                            },
+                            "likes": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "propertyNames": {
+                                  "type": "string"
+                                },
+                                "additionalProperties": {}
+                              }
+                            },
+                            "grants": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "propertyNames": {
+                                  "type": "string"
+                                },
+                                "additionalProperties": {}
+                              }
+                            },
+                            "installations": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "propertyNames": {
+                                  "type": "string"
+                                },
+                                "additionalProperties": {}
+                              }
+                            },
+                            "activity": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "propertyNames": {
+                                  "type": "string"
+                                },
+                                "additionalProperties": {}
+                              }
+                            }
+                          },
+                          "required": [
+                            "user",
+                            "access",
+                            "orders",
+                            "history",
+                            "likes",
+                            "grants",
+                            "installations",
+                            "activity"
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                },
+                "example": {
+                  "data": {
+                    "user": {
+                      "id": "01942000-0000-7000-8000-000000000001",
+                      "name": "Demo",
+                      "email": "viewer@example.test",
+                      "emailVerified": false,
+                      "createdAt": "2026-12-01T00:00:00.000Z"
+                    },
+                    "access": [],
+                    "orders": [],
+                    "history": [],
+                    "likes": [],
+                    "grants": [],
+                    "installations": [],
+                    "activity": []
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "internal_error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-rate-limit": "—"
+      }
+    },
+    "/api/v1/me/favorites": {
+      "get": {
+        "summary": "Cards by default. fields=ids returns UUIDs or null if owner resolution fails, including signed out.",
+        "operationId": "getApiV1MeFavorites",
+        "parameters": [
+          {
+            "name": "fields",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "const": "ids"
+            }
+          },
+          {
+            "name": "X-Device-Platform",
+            "in": "header",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ios",
+                "android",
+                "web"
+              ]
+            }
+          }
+        ],
+        "security": [
+          {
+            "session": []
+          },
+          {
+            "device": []
+          },
+          {}
+        ],
+        "responses": {
+          "200": {
+            "description": "Cards by default. fields=ids returns UUIDs or null if owner resolution fails, including signed out.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "example": "no-store"
+                }
+              },
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "anyOf": [
+                        {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "format": "uuid",
+                                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                              },
+                              "slug": {
+                                "type": "string"
+                              },
+                              "title": {
+                                "type": "string"
+                              },
+                              "tier": {
+                                "type": "string",
+                                "enum": [
+                                  "free",
+                                  "unlock",
+                                  "exclusive"
+                                ]
+                              },
+                              "picture": {
+                                "type": "object",
+                                "properties": {
+                                  "sources": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "type": {
+                                          "type": "string"
+                                        },
+                                        "srcSet": {
+                                          "type": "string"
+                                        }
+                                      },
+                                      "required": [
+                                        "type",
+                                        "srcSet"
+                                      ]
+                                    }
+                                  },
+                                  "src": {
+                                    "type": "string"
+                                  },
+                                  "srcSet": {
+                                    "type": "string"
+                                  },
+                                  "width": {
+                                    "type": "integer",
+                                    "minimum": -9007199254740991,
+                                    "maximum": 9007199254740991
+                                  },
+                                  "height": {
+                                    "type": "integer",
+                                    "minimum": -9007199254740991,
+                                    "maximum": 9007199254740991
+                                  }
+                                },
+                                "required": [
+                                  "sources",
+                                  "src",
+                                  "srcSet",
+                                  "width",
+                                  "height"
+                                ]
+                              },
+                              "placeholder": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "slug",
+                              "title",
+                              "tier",
+                              "picture",
+                              "placeholder"
+                            ]
+                          }
+                        },
+                        {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "format": "uuid",
+                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                          }
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                },
+                "example": {
+                  "data": [
+                    "01a2c68d-6a49-7b96-88ae-84cbea2b9a12"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "bad_request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "internal_error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-rate-limit": "—"
+      },
+      "put": {
+        "summary": "Add or merge 1–500 UUIDs, newest first. Limit 1,000. Nonvisible or excess IDs can be skipped. Reconcile against returned IDs.",
+        "operationId": "putApiV1MeFavorites",
+        "parameters": [
+          {
+            "name": "X-Device-Platform",
+            "in": "header",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ios",
+                "android",
+                "web"
+              ]
+            }
+          }
+        ],
+        "security": [
+          {
+            "session": []
+          },
+          {
+            "device": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "wallpaperIds": {
+                    "minItems": 1,
+                    "maxItems": 500,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                    }
+                  }
+                },
+                "required": [
+                  "wallpaperIds"
+                ]
+              },
+              "example": {
+                "wallpaperIds": [
+                  "01a2c68d-6a49-7b96-88ae-84cbea2b9a12"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Add or merge 1–500 UUIDs, newest first. Limit 1,000. Nonvisible or excess IDs can be skipped. Reconcile against returned IDs.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "example": "no-store"
+                }
+              },
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "added": {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        },
+                        "ids": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "format": "uuid",
+                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                          }
+                        }
+                      },
+                      "required": [
+                        "added",
+                        "ids"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                },
+                "example": {
+                  "data": {
+                    "added": 1,
+                    "ids": [
+                      "01a2c68d-6a49-7b96-88ae-84cbea2b9a12"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "bad_request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "validation_error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "internal_error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-rate-limit": "—"
+      }
+    },
+    "/api/v1/me/favorites/{wallpaperId}": {
+      "delete": {
+        "summary": "Remove one favorite idempotently. Actual success is 200 with JSON.",
+        "operationId": "deleteApiV1MeFavoritesWallpaperD",
+        "parameters": [
+          {
+            "name": "wallpaperId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            }
+          },
+          {
+            "name": "X-Device-Platform",
+            "in": "header",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ios",
+                "android",
+                "web"
+              ]
+            }
+          }
+        ],
+        "security": [
+          {
+            "session": []
+          },
+          {
+            "device": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Remove one favorite idempotently. Actual success is 200 with JSON.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "example": "no-store"
+                }
+              },
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "removed": {
+                          "type": "boolean",
+                          "const": true
+                        }
+                      },
+                      "required": [
+                        "removed"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                },
+                "example": {
+                  "data": {
+                    "removed": true
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "bad_request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not_found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "internal_error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-rate-limit": "—"
+      }
+    },
+    "/api/v1/events": {
+      "post": {
+        "summary": "Record 1–50 analytics events. Invalid entries can be dropped.",
+        "operationId": "postApiV1Events",
+        "parameters": [],
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "events": {
+                    "minItems": 1,
+                    "maxItems": 50,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "enum": [
+                            "wallpaper_view",
+                            "share",
+                            "favorite"
+                          ]
+                        },
+                        "wallpaperId": {
+                          "type": "string",
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                        },
+                        "src": {
+                          "type": "string",
+                          "pattern": "^[a-z0-9_-]{1,32}$"
+                        },
+                        "postId": {
+                          "type": "string",
+                          "pattern": "^[A-Za-z0-9_-]{1,64}$"
+                        },
+                        "method": {
+                          "type": "string",
+                          "enum": [
+                            "native",
+                            "copy"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "events"
+                ]
+              },
+              "example": {
+                "events": [
+                  {
+                    "name": "share",
+                    "method": "native",
+                    "wallpaperId": "01a2c68d-6a49-7b96-88ae-84cbea2b9a12"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Record 1–50 analytics events. Invalid entries can be dropped.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "example": "no-store"
+                }
+              },
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "stored": {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        }
+                      },
+                      "required": [
+                        "stored"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                },
+                "example": {
+                  "data": {
+                    "stored": 1
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "bad_request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "validation_error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "internal_error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-rate-limit": "—"
+      }
+    },
+    "/api/v1/ads/events": {
+      "post": {
+        "summary": "Count a website sponsor impression or click for an active matching placement.",
+        "operationId": "postApiV1AdsEvents",
+        "parameters": [],
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "campaignId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "impression",
+                      "click"
+                    ]
+                  },
+                  "placement": {
+                    "type": "string",
+                    "enum": [
+                      "home_after_row_2",
+                      "grid_native_every_n",
+                      "wallpaper_below_related",
+                      "wallpaper_sidebar_desktop",
+                      "category_top_banner",
+                      "sticky_footer_mobile",
+                      "search_results_native"
+                    ]
+                  },
+                  "device": {
+                    "type": "string",
+                    "enum": [
+                      "mobile",
+                      "tablet",
+                      "desktop"
+                    ]
+                  }
+                },
+                "required": [
+                  "campaignId",
+                  "type",
+                  "placement"
+                ]
+              },
+              "example": {
+                "campaignId": "01942000-0000-7000-8000-000000000002",
+                "placement": "home_after_row_2",
+                "device": "mobile",
+                "type": "impression"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Count a website sponsor impression or click for an active matching placement.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "example": "no-store"
+                }
+              },
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "counted": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "counted"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                },
+                "example": {
+                  "data": {
+                    "counted": false
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "validation_error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limited",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "internal_error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-rate-limit": "120/min"
+      }
+    },
+    "/api/v1/reports": {
+      "post": {
+        "summary": "Report content or file a DMCA notice. Leave the honeypot website empty.",
+        "operationId": "postApiV1Reports",
+        "parameters": [],
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "details": {
+                        "type": "string",
+                        "minLength": 20,
+                        "maxLength": 5000
+                      },
+                      "name": {
+                        "type": "string",
+                        "maxLength": 120
+                      },
+                      "email": {
+                        "type": "string",
+                        "format": "email",
+                        "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                      },
+                      "wallpaper": {
+                        "type": "string",
+                        "maxLength": 300
+                      },
+                      "website": {
+                        "type": "string",
+                        "maxLength": 0
+                      },
+                      "kind": {
+                        "type": "string",
+                        "const": "report"
+                      },
+                      "reason": {
+                        "type": "string",
+                        "enum": [
+                          "copyright",
+                          "inappropriate",
+                          "broken",
+                          "other"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "details",
+                      "kind",
+                      "reason"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "details": {
+                        "type": "string",
+                        "minLength": 20,
+                        "maxLength": 5000
+                      },
+                      "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 120
+                      },
+                      "email": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "format": "email",
+                        "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                      },
+                      "wallpaper": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 300
+                      },
+                      "website": {
+                        "type": "string",
+                        "maxLength": 0
+                      },
+                      "kind": {
+                        "type": "string",
+                        "const": "dmca"
+                      },
+                      "signature": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 120
+                      },
+                      "accurate": {
+                        "type": "boolean",
+                        "const": true
+                      },
+                      "goodFaith": {
+                        "type": "boolean",
+                        "const": true
+                      }
+                    },
+                    "required": [
+                      "details",
+                      "name",
+                      "email",
+                      "wallpaper",
+                      "kind",
+                      "signature",
+                      "accurate",
+                      "goodFaith"
+                    ]
+                  }
+                ]
+              },
+              "example": {
+                "kind": "report",
+                "reason": "broken",
+                "details": "The phone download is unavailable.",
+                "wallpaper": "/w/gallery-test-4"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Report content or file a DMCA notice. Leave the honeypot website empty.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "example": "no-store"
+                }
+              },
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "format": "uuid",
+                              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "received": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "received"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                },
+                "example": {
+                  "data": {
+                    "id": "01942000-0000-7000-8000-000000000002",
+                    "received": true
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "bad_request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "validation_error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limited",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "internal_error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-rate-limit": "5/hour"
+      }
+    },
+    "/api/auth/sign-up/email": {
+      "post": {
+        "summary": "Create a visitor. Send name, email and password. Credentials omitted.",
+        "operationId": "postApiAuthSignUpEmail",
+        "parameters": [],
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "format": "email",
+                    "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                  },
+                  "password": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
+                  "rememberMe": {
+                    "type": "boolean"
+                  },
+                  "callbackURL": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "email",
+                  "password",
+                  "name"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Create a visitor. Send name, email and password. Credentials omitted.",
+            "headers": {},
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "user": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "email": {
+                          "type": "string"
+                        },
+                        "emailVerified": {
+                          "type": "boolean"
+                        },
+                        "createdAt": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "name",
+                        "email",
+                        "emailVerified",
+                        "createdAt"
+                      ]
+                    },
+                    "token": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "redirect": {
+                      "type": "boolean"
+                    },
+                    "url": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "user"
+                  ]
+                },
+                "example": {
+                  "user": {
+                    "id": "01942000-0000-7000-8000-000000000001",
+                    "name": "Demo",
+                    "email": "viewer@example.test",
+                    "emailVerified": false,
+                    "createdAt": "2026-12-01T00:00:00.000Z"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Better Auth failure"
+          },
+          "401": {
+            "description": "Better Auth failure"
+          },
+          "403": {
+            "description": "Better Auth failure"
+          },
+          "422": {
+            "description": "Better Auth failure"
+          },
+          "429": {
+            "description": "Better Auth failure"
+          },
+          "500": {
+            "description": "Better Auth failure"
+          }
+        },
+        "x-rate-limit": "5/min"
+      }
+    },
+    "/api/auth/sign-in/email": {
+      "post": {
+        "summary": "Start a visitor cookie session. Send email and password. Credentials omitted.",
+        "operationId": "postApiAuthSignInEmail",
+        "parameters": [],
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "format": "email",
+                    "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                  },
+                  "password": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
+                  "rememberMe": {
+                    "type": "boolean"
+                  },
+                  "callbackURL": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "email",
+                  "password"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Start a visitor cookie session. Send email and password. Credentials omitted.",
+            "headers": {},
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "user": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "format": "uuid",
+                              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "email": {
+                              "type": "string"
+                            },
+                            "emailVerified": {
+                              "type": "boolean"
+                            },
+                            "createdAt": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "name",
+                            "email",
+                            "emailVerified",
+                            "createdAt"
+                          ]
+                        },
+                        "token": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "redirect": {
+                          "type": "boolean"
+                        },
+                        "url": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "user"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "twoFactorRedirect": {
+                          "type": "boolean",
+                          "const": true
+                        }
+                      },
+                      "required": [
+                        "twoFactorRedirect"
+                      ]
+                    }
+                  ]
+                },
+                "example": {
+                  "user": {
+                    "id": "01942000-0000-7000-8000-000000000001",
+                    "name": "Demo",
+                    "email": "viewer@example.test",
+                    "emailVerified": false,
+                    "createdAt": "2026-12-01T00:00:00.000Z"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Better Auth failure"
+          },
+          "401": {
+            "description": "Better Auth failure"
+          },
+          "403": {
+            "description": "Better Auth failure"
+          },
+          "422": {
+            "description": "Better Auth failure"
+          },
+          "429": {
+            "description": "Better Auth failure"
+          },
+          "500": {
+            "description": "Better Auth failure"
+          }
+        },
+        "x-rate-limit": "5/min"
+      }
+    },
+    "/api/auth/sign-in/social": {
+      "post": {
+        "summary": "Start Google browser OAuth when configured. URL and state omitted.",
+        "operationId": "postApiAuthSignInSocial",
+        "parameters": [],
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "provider": {
+                    "type": "string",
+                    "const": "google"
+                  },
+                  "callbackURL": {
+                    "type": "string"
+                  },
+                  "disableRedirect": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "provider",
+                  "callbackURL"
+                ]
+              },
+              "example": {
+                "provider": "google",
+                "callbackURL": "/"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Start Google browser OAuth when configured. URL and state omitted.",
+            "headers": {},
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "url": {
+                      "type": "string"
+                    },
+                    "redirect": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "redirect"
+                  ]
+                },
+                "example": {
+                  "redirect": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Better Auth failure"
+          },
+          "401": {
+            "description": "Better Auth failure"
+          },
+          "403": {
+            "description": "Better Auth failure"
+          },
+          "429": {
+            "description": "Better Auth failure"
+          },
+          "500": {
+            "description": "Better Auth failure"
+          }
+        },
+        "x-rate-limit": "100/min general"
+      }
+    },
+    "/api/auth/get-session": {
+      "get": {
+        "summary": "Inspect the current cookie session. No active session returns null.",
+        "operationId": "getApiAuthGetSession",
+        "parameters": [],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Inspect the current cookie session. No active session returns null.",
+            "headers": {},
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "user": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "format": "uuid",
+                              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "email": {
+                              "type": "string"
+                            },
+                            "emailVerified": {
+                              "type": "boolean"
+                            },
+                            "createdAt": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "name",
+                            "email",
+                            "emailVerified",
+                            "createdAt"
+                          ]
+                        },
+                        "session": {
+                          "type": "object",
+                          "propertyNames": {
+                            "type": "string"
+                          },
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "user",
+                        "session"
+                      ]
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "example": null
+              }
+            }
+          },
+          "400": {
+            "description": "Better Auth failure"
+          },
+          "401": {
+            "description": "Better Auth failure"
+          },
+          "403": {
+            "description": "Better Auth failure"
+          },
+          "429": {
+            "description": "Better Auth failure"
+          },
+          "500": {
+            "description": "Better Auth failure"
+          }
+        },
+        "x-rate-limit": "100/min general"
+      }
+    },
+    "/api/auth/sign-out": {
+      "post": {
+        "summary": "End the current session and clear local state.",
+        "operationId": "postApiAuthSignOut",
+        "parameters": [],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              },
+              "example": {}
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "End the current session and clear local state.",
+            "headers": {},
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "success"
+                  ]
+                },
+                "example": {
+                  "success": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Better Auth failure"
+          },
+          "401": {
+            "description": "Better Auth failure"
+          },
+          "403": {
+            "description": "Better Auth failure"
+          },
+          "429": {
+            "description": "Better Auth failure"
+          },
+          "500": {
+            "description": "Better Auth failure"
+          }
+        },
+        "x-rate-limit": "100/min general"
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "session": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "__Secure-better-auth.session_token",
+        "description": "Local HTTP uses better-auth.session_token"
+      },
+      "device": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-Device-Id",
+        "description": "22–128 random URL-safe characters"
+      }
+    },
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "details": {},
+              "requestId": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ]
+          }
+        },
+        "required": [
+          "error"
+        ]
+      }
+    }
+  }
+}

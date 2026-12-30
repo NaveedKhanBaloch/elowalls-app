@@ -2,7 +2,7 @@
 
 Wallpaper app for Android (first) and iOS, one Expo codebase. A client of the live website's `/api/v1`. Website and backend are in a separate repo.
 
-Status: **Phase 0 (planning) done, in review. No app code yet. Next: Phase 1.** Update this line at the end of each phase.
+Status: **Phase 1 (foundation) built, in review. Not yet run on a phone, emulator or simulator. Next: Phase 2 (design system).** Update this line at the end of each phase.
 
 ## Read before working
 - `docs/PLAN.md`: architecture, routes, versions, phases and exit criteria
@@ -28,6 +28,11 @@ Status: **Phase 0 (planning) done, in review. No app code yet. Next: Phase 1.** 
 - Use image URLs exactly as returned. Never build CDN URLs. Downloads only via `/api/v1/wallpapers/{id}/download`; never prefetch, log or store the signed URL.
 - The server decides access. Local entitlement data is only a UI hint.
 - Never auto-retry purchases, unlocks or downloads.
+- Requests: `unwrap(api.GET(...), schema)`; errors are always `ApiError`. Add `meta: { persist: true }` to queries that should work offline.
+- Never pass `null` through `extra` in `app.config.ts`: Expo Go delivers it as `{}`.
+- Spacing classes are dp: `p-20` is 20 dp. Only token colours exist as classes.
+- `app.config.ts`, `tailwind.config.ts` and files they import need `.ts` in relative imports and must not import Expo or React Native.
+- `src/config/env.ts` holds the environment rules. Preview never falls back to production.
 - Unknown enum values, home sections and flags must not crash.
 - Every screen has loading, empty, error + retry, and offline states.
 - Touch targets ≥ 44 pt / 48 dp, screen-reader labels, text scaling to 130%, reduced motion respected.
@@ -41,14 +46,17 @@ Never ask for secrets in chat. `EXPO_PUBLIC_*` is readable inside the app: publi
 ## Store rules
 iOS must be clearly more than a gallery (guideline 4.3 names wallpaper apps): daily drops, matching home + lock sets, lock-screen preview, collections, favourites sync. Own content only. Restore purchases on the paywall and in Profile. Account deletion in the app. Never promise a feature that is not live.
 
-## Commands (available from Phase 1)
+## Commands
 | Command | Does |
 | --- | --- |
-| `pnpm start` | Dev server. Phone: scan the QR code in Expo Go (from Phase 4: the development build) |
+| `pnpm start` | Dev server, using the website running on this Mac (port 3000). Phone: scan the QR code in Expo Go (from Phase 4: the development build) |
+| `pnpm start:live` | Same, but reading the live API at elowalls.com. Reads only: do not test sign-in, unlocks or reports against it |
 | `pnpm android` / `pnpm ios` | Open on the Android emulator / iOS simulator |
-| `pnpm api:sync` | Refresh the OpenAPI file and types |
+| `pnpm api:sync` | Refresh `api-spec/openapi.json` and the types, from `API_SYNC_ORIGIN` or the handoff snapshot |
 | `pnpm typecheck`, `pnpm lint`, `pnpm format:check` | Static checks |
-| `pnpm test`, `pnpm test:contract` | Jest; live API against the OpenAPI file |
+| `pnpm test` | Jest + script tests |
+| `pnpm bundle:check` | Build the production JavaScript for both platforms and scan it for secrets |
+| `pnpm test:contract` | Live API against the OpenAPI file (from Phase 3) |
 | `pnpm e2e:android`, `pnpm e2e:ios` | Maestro (from Phase 4) |
 
 API address: host `localhost:3000`, Android emulator `10.0.2.2:3000`, physical phone needs the Mac's network address.

@@ -14,7 +14,7 @@ Checked 2026-12-30. The Expo SDK decides native versions, so some are slightly b
 
 | Package | Version | Note |
 | --- | --- | --- |
-| expo | 58.1.5 | Latest stable. SDK 59 is still `next`. Needs Node 22.13+, Xcode 26.4+ |
+| expo | 58.1.5 | Latest stable. SDK 59 is still `next`. Needs Xcode 26.4+. We need Node 22.18+ because `app.config.ts` imports TypeScript files |
 | react-native / react | 0.88.2 / 19.3.0 | Set by SDK 58 |
 | expo-router | ~58.1.2 | |
 | TypeScript | ~6.0.3 | Expo's template version. Latest is 7.1.2, not used: the type generator fails with 7 |
@@ -24,7 +24,7 @@ Checked 2026-12-30. The Expo SDK decides native versions, so some are slightly b
 | @gorhom/bottom-sheet | 5.2.14 | Test early with Gesture Handler 3 |
 | @shopify/flash-list | ~2.3.2 | SDK 58 |
 | expo-image / expo-blur / expo-font | ~58.0.19 / ~58.0.7 / ~58.0.12 | |
-| openapi-typescript / openapi-fetch | 7.13.0 / 0.17.0 | Generator declares TypeScript 5; run it with its own TypeScript 5 |
+| openapi-typescript / openapi-fetch | 7.13.0 / 0.17.0 | Generator declares TypeScript 5; works with 6.0.3, allowed in pnpm-workspace.yaml |
 | zod | 4.6.7 | Same as the handoff |
 | @tanstack/react-query | 5.109.0 | |
 | react-native-mmkv + nitro-modules | 4.3.2 + 0.37.2 | Phase 4; needs a development build |
@@ -37,7 +37,7 @@ Checked 2026-12-30. The Expo SDK decides native versions, so some are slightly b
 | @sentry/react-native | ~8.28.1 | SDK 58 |
 | jest / jest-expo / @testing-library/react-native | 30.5.2 / 58.0.18 / 14.2.0 | |
 | msw | 3.0.13 | |
-| eslint / eslint-config-expo / prettier | 10.17.0 / 58.0.4 / 3.10.3 | Confirm the plugins accept ESLint 10; otherwise use 9 |
+| eslint / eslint-config-expo / prettier | 9.39.5 / 58.0.4 / 3.10.3 | Two of Expo's ESLint plugins do not support 10 yet |
 | eas-cli | 28.5.0 | Phase 4 |
 
 This Mac: Node 26.15, pnpm 12.29 and gh are present. Xcode, the Android SDK and Maestro are missing (Q18).
@@ -54,11 +54,13 @@ src/
   components/wallpaper/ tile, grid, featured card, previews
   features/             home, explore, search, detail, unlock, plus, saved, drops, profile, auth
   api/                  generated types, client, query keys, hooks, zod parsing
+  config/               environment rules
   lib/                  storage, device-id, links, analytics, entitlements, ads, config, downloads, sentry
   theme/                tokens.ts (handoff + Figma additions)
   test/                 MSW handlers, fixtures, render helpers
 modules/wallpaper-manager/  Kotlin module (Phase 4)
 e2e/                    Maestro flows
+api-spec/openapi.json   synced API description, without dashboard paths
 scripts/                api-sync, contract check, bundle secret scan
 app.config.ts  eas.json  tailwind.config.js  .env.example
 ```
@@ -114,7 +116,7 @@ expo-secure-store         session, storage encryption key
 - **Favourites:** saved locally first, then queued to the API. The server list wins after a successful sync, except for unsent changes. Limit 1,000.
 - **Paging:** page numbers, stop at `totalPages`, remove duplicates by id because new items shift pages.
 - **Images:** choose the smallest `srcSet` candidate that covers the display size; WebP `src` as fallback; `placeholder` is a PNG data URI.
-- **Downloads:** the request carries identity only to our own origin. Phase 4 begins by proving that headers do not reach the file host (B10).
+- **Downloads:** the request carries identity only to our own origin. Expo's `fetch` accepts `redirect: "manual"`, which may solve B10 inside the app; Phase 4 begins by proving it on both platforms.
 
 ## 6. State for each screen
 
